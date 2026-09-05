@@ -23,8 +23,8 @@
 require_once __DIR__ . '/../_bootstrap.php';
 
 use OpenEMR\Common\Csrf\CsrfUtils;
-use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\IncidentReport\Controller\IncidentController;
 use OpenEMR\Modules\Institutional\AssistedLiving\Domain\IncidentType;
+use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\IncidentReport\Controller\IncidentController;
 
 if (!$manifest->featureEnabled('al_incident')) {
     oei_exit_with_alert(xlt('Incident Reports is not enabled.'), 'info');
@@ -41,7 +41,7 @@ $_hbcBase = rtrim($GLOBALS['webroot'] ?? '', '/')
 $controller = new IncidentController();
 $data       = $controller->handle($facilityId, $userId);
 
-$_oei_csrf  = CsrfUtils::collectCsrfToken();
+$_oei_csrf  = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 $pageTitle  = xlt('Incident Reports');
 $activePage = 'incident';
 $__bgClass  = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark' : 'bg-light';
@@ -155,8 +155,8 @@ $__bgClass  = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark' : 'bg-light';
               <option value=""><?= xlt('— Select —') ?></option>
               <?php foreach ($data['incident_types'] as $type): ?>
               <option value="<?= htmlspecialchars($type) ?>">
-                <?= htmlspecialchars(IncidentType::label($type)) ?>
-                <?= IncidentType::requiresMandatoryReport($type) ? ' ⚠' : '' ?>
+                    <?= htmlspecialchars(IncidentType::label($type)) ?>
+                    <?= IncidentType::requiresMandatoryReport($type) ? ' ⚠' : '' ?>
               </option>
               <?php endforeach; ?>
             </select>
@@ -205,9 +205,3 @@ $__bgClass  = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark' : 'bg-light';
 </div>
 </body>
 </html>
-
-
-
-
-
-

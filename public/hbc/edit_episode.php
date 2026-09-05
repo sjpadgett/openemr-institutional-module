@@ -53,7 +53,7 @@ if ($pid === 0) {
     $pid = (int)$ep['pid'];
 }
 
-$_oei_csrf  = CsrfUtils::collectCsrfToken();
+$_oei_csrf  = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 $pageTitle  = xlt('Edit Episode');
 $activePage = 'edit_episode';
 $__bgClass  = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark' : 'bg-light';
@@ -138,7 +138,7 @@ $hbcNavPatient = [
                 <option value="0"><?= xlt('— Unassigned —') ?></option>
                 <?php foreach ($data['clinicians'] as $c): ?>
                 <option value="<?= $c['id'] ?>" <?= (int)$ep['primary_clinician_user_id'] === $c['id'] ? 'selected' : '' ?>>
-                  <?= htmlspecialchars($c['name']) ?>
+                    <?= htmlspecialchars($c['name']) ?>
                 </option>
                 <?php endforeach; ?>
               </select>
@@ -289,9 +289,3 @@ $hbcNavPatient = [
 <?= institutional_bootstrap5_js_tag() ?>
 </body>
 </html>
-
-
-
-
-
-

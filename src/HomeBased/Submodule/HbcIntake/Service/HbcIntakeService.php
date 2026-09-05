@@ -13,9 +13,9 @@
  */
 
 declare(strict_types=1);
+
 namespace OpenEMR\Modules\Institutional\HomeBased\Submodule\HbcIntake\Service;
 
-use OpenEMR\Modules\Institutional\HomeBased\Domain\HbcReferralStatus;
 use OpenEMR\Modules\Institutional\HomeBased\Domain\HbcVisitType;
 use OpenEMR\Modules\Institutional\HomeBased\Submodule\HbcIntake\Repository\HbcIntakeRepository;
 

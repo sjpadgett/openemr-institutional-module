@@ -13,11 +13,12 @@
  */
 
 declare(strict_types=1);
+
 namespace OpenEMR\Modules\Institutional\AssistedLiving\Submodule\IncidentReport\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
-use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\IncidentReport\Service\IncidentService;
 use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\IncidentReport\Repository\IncidentRepository;
+use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\IncidentReport\Service\IncidentService;
 
 final class IncidentController
 {

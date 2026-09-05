@@ -66,7 +66,7 @@ $_oei_pub_base = rtrim($GLOBALS['webroot'] ?? '', '/')
 $controller = new CarePlanController();
 $data       = $controller->handle($episodeId, $episodeType, $pid, $userId);
 
-$_oei_csrf = CsrfUtils::collectCsrfToken();
+$_oei_csrf = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 $pageTitle  = xlt('Care Plan');
 $__bgClass  = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark' : 'bg-light';
 $backUrl    = match ($episodeType) {
@@ -299,20 +299,3 @@ $launchEnabled  = $manifest->featureEnabled('care_plan_launch') && $data['has_en
 </div>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

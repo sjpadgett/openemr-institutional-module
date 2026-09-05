@@ -68,7 +68,7 @@ if ($pid === 0) {
 }
 
 $isFinal = HbcVisitStatus::isFinal((string)($visit['status'] ?? ''));
-$_csrf   = CsrfUtils::collectCsrfToken();
+$_csrf   = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 $pageTitle = xlt('Visit Workspace');
 $__bgClass = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark text-light' : 'bg-light text-dark';
 $q = '?episode_id=' . $episodeId . '&pid=' . $pid . '&facility_id=' . $facilityId;
@@ -176,7 +176,7 @@ if (!empty($visit['window_start_datetime']) || !empty($visit['window_end_datetim
           <?= htmlspecialchars(HbcVisitType::label((string)$visit['visit_type'])) ?>
         </span>
         <?php if (!empty($visit['scheduled_datetime'])): ?>
-          <?= htmlspecialchars((new DateTime((string)$visit['scheduled_datetime']))->format('D d M Y H:i')) ?>
+            <?= htmlspecialchars((new DateTime((string)$visit['scheduled_datetime']))->format('D d M Y H:i')) ?>
         <?php endif; ?>
         <?php if (!empty($visit['route_sequence'])): ?>
           · #<?= (int)$visit['route_sequence'] ?>
@@ -241,7 +241,7 @@ if (!empty($visit['window_start_datetime']) || !empty($visit['window_end_datetim
     <?php endif; ?>
     <?php if (!empty($visit['next_visit_due_date']) || !empty($visit['next_visit_type'])): ?>
     <div class="mt-2"><strong><?= xlt('Recommended Next Visit') ?>:</strong>
-      <?= htmlspecialchars(trim((string)($visit['next_visit_due_date'] ?? '') . ' ' . (string)($visit['next_visit_type'] ?? ''))) ?>
+        <?= htmlspecialchars(trim((string)($visit['next_visit_due_date'] ?? '') . ' ' . (string)($visit['next_visit_type'] ?? ''))) ?>
     </div>
     <?php endif; ?>
   </div>
@@ -719,15 +719,3 @@ if (!empty($visit['window_start_datetime']) || !empty($visit['window_end_datetim
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-

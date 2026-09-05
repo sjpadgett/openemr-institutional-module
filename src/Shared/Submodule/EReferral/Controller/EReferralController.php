@@ -18,11 +18,10 @@ namespace OpenEMR\Modules\Institutional\Shared\Submodule\EReferral\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
 use OpenEMR\Modules\Institutional\Core\Repository\EpisodeRepository;
+use OpenEMR\Modules\Institutional\Operations\Submodule\FacilityDirectory\Repository\FacilityDirectoryRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Disposition\Repository\DispositionRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\EReferral\Repository\EReferralRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\EReferral\Service\EReferralService;
-use OpenEMR\Modules\Institutional\Operations\Submodule\FacilityDirectory\Repository\FacilityDirectoryRepository;
-use OpenEMR\Modules\Institutional\Shared\Submodule\Mar\Repository\MarOrderRepository;
 
 /**
  * E-Referral Controller.

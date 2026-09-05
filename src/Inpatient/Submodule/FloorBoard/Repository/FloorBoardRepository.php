@@ -32,7 +32,6 @@ namespace OpenEMR\Modules\Institutional\Inpatient\Submodule\FloorBoard\Repositor
  *   - Nurse assignment (from oei_episode.assigned_nurse_user_id)
  *   - Disposition plan code (from oei_episode_disposition)
  */
-use OpenEMR\Modules\Institutional\Operations\Submodule\Settings\Repository\SettingsRepository;
 
 final class FloorBoardRepository
 {

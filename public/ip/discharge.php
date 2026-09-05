@@ -28,14 +28,12 @@
 
 require_once __DIR__ . '/../_bootstrap.php';
 
-use OpenEMR\Common\Csrf\CsrfUtils;
 use OpenEMR\Modules\Institutional\Core\Repository\EpisodeRepository;
-use OpenEMR\Modules\Institutional\Inpatient\Domain\AdmissionType;
 use OpenEMR\Modules\Institutional\Inpatient\Domain\HospitalService;
 use OpenEMR\Modules\Institutional\Inpatient\Submodule\IpDischarge\Controller\IpDischargeController;
 use OpenEMR\Modules\Institutional\Inpatient\Submodule\IpDischarge\Repository\IpDischargeRepository;
-use OpenEMR\Modules\Institutional\Shared\Submodule\Disposition\Repository\EpisodeEventRepository;
 use OpenEMR\Modules\Institutional\Operations\Submodule\Settings\Repository\SettingsRepository;
+use OpenEMR\Modules\Institutional\Shared\Submodule\Disposition\Repository\EpisodeEventRepository;
 
 if (!$manifest->featureEnabled('ip_discharge')) {
     oei_exit_with_alert(xlt('Inpatient Discharge Planning is not enabled.'), 'info');
@@ -259,15 +257,15 @@ elseif ($_minsToTarget <= $_losWarningHours * 60) { $_targetStatus = 'warning'; 
     &nbsp;·&nbsp; <?= xlt('Admitted') ?>
     <?= htmlspecialchars(date('M j, Y', strtotime($h['start_datetime']))) ?>
   </div>
-  <?php if ($_showTargetBadge): ?>
+    <?php if ($_showTargetBadge): ?>
   <div class="text-end">
-    <?php
-    $badgeCls = match ($_targetStatus) {
-        'urgent'  => 'text-bg-danger',
-        'warning' => 'text-bg-warning text-dark',
-        'past'    => 'text-bg-secondary',
-        default   => 'text-bg-light text-dark border',
-    };
+        <?php
+        $badgeCls = match ($_targetStatus) {
+            'urgent'  => 'text-bg-danger',
+            'warning' => 'text-bg-warning text-dark',
+            'past'    => 'text-bg-secondary',
+            default   => 'text-bg-light text-dark border',
+        };
     $minsAbs = abs($_minsToTarget);
     $label   = $_targetStatus === 'past'
         ? xlt('Target passed') . ' ' . ($minsAbs < 60 ? $minsAbs . xlt('m ago') : intdiv($minsAbs,60) . xlt('h ago'))

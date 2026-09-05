@@ -17,8 +17,8 @@ declare(strict_types=1);
 namespace OpenEMR\Modules\Institutional\AssistedLiving\Submodule\FallRisk\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
-use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\FallRisk\Repository\FallRiskRepository;
 use OpenEMR\Modules\Institutional\AssistedLiving\Domain\FallRiskLevel;
+use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\FallRisk\Repository\FallRiskRepository;
 
 /**
  * FallRiskController

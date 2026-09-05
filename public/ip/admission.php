@@ -30,7 +30,6 @@
 
 require_once __DIR__ . '/../_bootstrap.php';
 
-use OpenEMR\Common\Csrf\CsrfUtils;
 use OpenEMR\Modules\Institutional\Inpatient\Domain\AdmissionType;
 use OpenEMR\Modules\Institutional\Inpatient\Domain\HospitalService;
 use OpenEMR\Modules\Institutional\Inpatient\Submodule\IpAdmission\Controller\IpAdmissionController;

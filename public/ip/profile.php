@@ -461,7 +461,7 @@ $pageTitle    = xlt('Patient Profile') . ' — '
 
 <!-- Row 3: Fall Risk -->
 <?php if ($manifest->featureEnabled('ip_fall_risk')): ?>
-<?php
+    <?php
     $fallRisk = $repo->fetchFallRiskSummary($episodeId);
     $frLevel  = $fallRisk ? (string)$fallRisk['risk_level']       : null;
     $frScore  = $fallRisk ? (int)$fallRisk['total_score']         : null;
@@ -469,7 +469,7 @@ $pageTitle    = xlt('Patient Profile') . ' — '
     $frDays   = $fallRisk ? (int)$fallRisk['days_since']          : null;
     $frAlert  = ($frDays === null || $frDays >= 28);
     $frBadge  = match ($frLevel) { 'HIGH' => 'danger', 'MODERATE' => 'warning', default => 'success' };
-?>
+    ?>
 <div class="row g-3 mb-3">
   <div class="col-12">
     <div class="card panel-card <?= $frAlert ? 'border-warning' : '' ?>">
@@ -487,7 +487,7 @@ $pageTitle    = xlt('Patient Profile') . ' — '
             <span class="fw-semibold text-<?= $frBadge ?>"><?= htmlspecialchars(
                 $frLevel === 'HIGH'      ? xlt('High Risk')
               : ($frLevel === 'MODERATE' ? xlt('Moderate Risk') : xlt('Low Risk'))
-            ) ?></span>
+                                          ) ?></span>
             <span class="text-muted small"><?= xlt('Assessed') ?>: <?= htmlspecialchars($frDate ?? '') ?></span>
             <?php if ($frAlert): ?>
               <span class="badge bg-warning text-dark">⏰ <?= xlt('Reassessment due') ?></span>
@@ -560,33 +560,33 @@ $pageTitle    = xlt('Patient Profile') . ' — '
       <?php foreach ($observations as $_obsRow): ?>
       <tr class="<?= !empty($_obsRow['is_flagged']) ? 'table-danger' : '' ?>">
         <td class="fw-semibold">
-          <?= htmlspecialchars((string)($_obsRow['display_name'] ?? $_obsRow['obs_type_code'] ?? '')) ?>
-          <?php if (!empty($_obsRow['is_flagged'])): ?>
+            <?= htmlspecialchars((string)($_obsRow['display_name'] ?? $_obsRow['obs_type_code'] ?? '')) ?>
+            <?php if (!empty($_obsRow['is_flagged'])): ?>
             <span class="badge bg-danger ms-1" style="font-size:.65rem">&#9888; <?= xlt('Alert') ?></span>
           <?php endif; ?>
         </td>
         <td class="<?= !empty($_obsRow['is_flagged']) ? 'text-danger fw-bold' : '' ?>">
-          <?php if ($_obsRow['value_numeric'] !== null): ?>
-            <?= htmlspecialchars(rtrim(rtrim(number_format((float)$_obsRow['value_numeric'], 3, '.', ''), '0'), '.')) ?>
-            <?php if (!empty($_obsRow['unit'])): ?>
+            <?php if ($_obsRow['value_numeric'] !== null): ?>
+                <?= htmlspecialchars(rtrim(rtrim(number_format((float)$_obsRow['value_numeric'], 3, '.', ''), '0'), '.')) ?>
+                <?php if (!empty($_obsRow['unit'])): ?>
               <span class="text-muted"><?= htmlspecialchars((string)$_obsRow['unit']) ?></span>
             <?php endif; ?>
           <?php elseif (!empty($_obsRow['value_text'])): ?>
-            <?= htmlspecialchars((string)$_obsRow['value_text']) ?>
+              <?= htmlspecialchars((string)$_obsRow['value_text']) ?>
           <?php else: ?>
             <span class="text-muted">&#8212;</span>
           <?php endif; ?>
         </td>
         <td class="text-muted text-nowrap">
-          <?= htmlspecialchars(substr((string)($_obsRow['observed_datetime'] ?? ''), 0, 16)) ?>
+            <?= htmlspecialchars(substr((string)($_obsRow['observed_datetime'] ?? ''), 0, 16)) ?>
         </td>
         <td>
-          <?php
-          $_srcType  = (string)($_obsRow['source_type'] ?? 'MANUAL');
-          $_srcBadge = ($_srcType === 'FHIR')   ? 'bg-primary'
+            <?php
+            $_srcType  = (string)($_obsRow['source_type'] ?? 'MANUAL');
+            $_srcBadge = ($_srcType === 'FHIR')   ? 'bg-primary'
                      : (($_srcType === 'DEVICE') ? 'bg-success'
                      : (($_srcType === 'IMPORT') ? 'bg-info text-dark' : 'bg-secondary'));
-          ?>
+            ?>
           <span class="badge <?= $_srcBadge ?>" style="font-size:.65rem">
             <?= htmlspecialchars($_srcType) ?>
           </span>

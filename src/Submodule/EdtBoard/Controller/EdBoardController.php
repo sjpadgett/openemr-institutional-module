@@ -37,7 +37,7 @@ final class EdBoardController
     /** @return array<string,mixed> */
     public function handle(int $facilityId, ?int $userId): array
     {
-        $csrf = CsrfUtils::collectCsrfToken();
+        $csrf = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
@@ -127,6 +127,3 @@ final class EdBoardController
         }
     }
 }
-
-
-

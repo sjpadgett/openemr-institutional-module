@@ -22,7 +22,6 @@ use OpenEMR\Modules\Institutional\Submodule\Disposition\Repository\DispositionRe
 use OpenEMR\Modules\Institutional\Submodule\EReferral\Repository\EReferralRepository;
 use OpenEMR\Modules\Institutional\Submodule\EReferral\Service\EReferralService;
 use OpenEMR\Modules\Institutional\Submodule\FacilityDirectory\Repository\FacilityDirectoryRepository;
-use OpenEMR\Modules\Institutional\Shared\Submodule\Mar\Repository\MarOrderRepository;
 
 /**
  * E-Referral Controller.

@@ -23,8 +23,8 @@
 require_once __DIR__ . '/../_bootstrap.php';
 
 use OpenEMR\Common\Csrf\CsrfUtils;
-use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\FallRisk\Controller\FallRiskController;
 use OpenEMR\Modules\Institutional\AssistedLiving\Domain\FallRiskLevel;
+use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\FallRisk\Controller\FallRiskController;
 
 if (!$manifest->featureEnabled('al_fall_risk')) {
     oei_exit_with_alert(xlt('Fall Risk Assessment is not enabled.'), 'info');
@@ -47,7 +47,7 @@ $patient    = $data['patient'];
 $mfsItems   = $data['mfs_items'];
 $prefill    = $data['prefill'];
 
-$_oei_csrf = CsrfUtils::collectCsrfToken();
+$_oei_csrf = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 $pageTitle = xlt('Fall Risk Assessment (Morse)');
 $__bgClass = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark text-light' : 'bg-light text-dark';
 
@@ -258,12 +258,3 @@ require __DIR__ . '/../../src/AssistedLiving/Ui/partials/al_resident_nav.php';
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-

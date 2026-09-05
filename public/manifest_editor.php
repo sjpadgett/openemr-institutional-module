@@ -204,7 +204,7 @@ $featureGroups = [
 ];
 
 // CSRF token collected before any HTML output
-$csrf = CsrfUtils::collectCsrfToken();
+$csrf = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 ?>
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="<?= $_oei_theme ?? 'light' ?>">
@@ -314,7 +314,7 @@ $csrf = CsrfUtils::collectCsrfToken();
         <div class="group-header mb-3"><?= htmlspecialchars($groupLabel) ?></div>
         <div class="row g-0">
           <?php foreach ($groupFeatures as $featureKey => $featureLabel): ?>
-          <?php $enabled = (bool)($currentFeatures[$featureKey] ?? false); ?>
+                <?php $enabled = (bool)($currentFeatures[$featureKey] ?? false); ?>
           <div class="col-12 col-md-6 col-lg-4">
             <div class="feature-row">
               <div class="form-check form-switch mb-0">
@@ -344,13 +344,13 @@ $csrf = CsrfUtils::collectCsrfToken();
     $groupedKeys = array_merge(...array_values(array_map('array_keys', $featureGroups)));
     $ungrouped   = array_diff($allKeys, $groupedKeys);
     if ($ungrouped):
-    ?>
+        ?>
     <div class="card mb-3 shadow-sm">
       <div class="card-body">
         <div class="group-header mb-3">Other</div>
         <div class="row g-0">
           <?php foreach ($ungrouped as $featureKey): ?>
-          <?php $enabled = (bool)($currentFeatures[$featureKey] ?? false); ?>
+                <?php $enabled = (bool)($currentFeatures[$featureKey] ?? false); ?>
           <div class="col-12 col-md-6 col-lg-4">
             <div class="feature-row">
               <div class="form-check form-switch mb-0">
@@ -436,31 +436,7 @@ window.scrollTo({ top: 0, behavior: 'smooth' });
 </script>
 
 <?php if ($href): ?>
-<?= institutional_bootstrap5_js_tag() ?>
+    <?= institutional_bootstrap5_js_tag() ?>
 <?php endif; ?>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

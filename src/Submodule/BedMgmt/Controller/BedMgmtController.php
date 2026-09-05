@@ -33,7 +33,7 @@ final class BedMgmtController
     /** @return array<string,mixed> */
     public function handle(int $facilityId, ?int $userId, ?string $selectedUnit = null): array
     {
-        $csrf = CsrfUtils::collectCsrfToken();
+        $csrf = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
         $selectedUnit = trim((string)$selectedUnit);
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -136,6 +136,3 @@ final class BedMgmtController
         return $url;
     }
 }
-
-
-

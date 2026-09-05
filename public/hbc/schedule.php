@@ -54,7 +54,7 @@ if ($result['submitted'] && $result['success'] && !in_array(($_POST['action'] ??
     exit;
 }
 
-$_csrf      = CsrfUtils::collectCsrfToken();
+$_csrf      = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 $pageTitle  = xlt('Schedule Visit');
 $__bgClass  = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark' : 'bg-light';
 $q          = '?episode_id=' . $episodeId . '&pid=' . $pid . '&facility_id=' . $facilityId;
@@ -99,14 +99,14 @@ $q          = '?episode_id=' . $episodeId . '&pid=' . $pid . '&facility_id=' . $
             <div class="mb-1">
               <span class="text-muted"><?= xlt('Recommended due') ?>:</span>
               <strong><?= htmlspecialchars((string)($recommendation['next_visit_due_date'] ?? '')) ?: xlt('None on file') ?></strong>
-              <?php if (!empty($recommendation['next_visit_type'])): ?>
+                <?php if (!empty($recommendation['next_visit_type'])): ?>
                 · <span class="badge <?= HbcVisitType::badge((string)$recommendation['next_visit_type']) ?>"><?= htmlspecialchars(HbcVisitType::short((string)$recommendation['next_visit_type'])) ?></span>
               <?php endif; ?>
             </div>
-            <?php if (!empty($recommendation['followup_plan'])): ?>
+                <?php if (!empty($recommendation['followup_plan'])): ?>
               <div class="text-muted"><?= htmlspecialchars(mb_strimwidth((string)$recommendation['followup_plan'], 0, 140, '…')) ?></div>
             <?php endif; ?>
-            <?php if (!empty($recommendation['care_coordination_summary'])): ?>
+                <?php if (!empty($recommendation['care_coordination_summary'])): ?>
               <div class="mt-2 text-muted"><?= xlt('Coordination') ?>: <?= htmlspecialchars(mb_strimwidth((string)$recommendation['care_coordination_summary'], 0, 140, '…')) ?></div>
             <?php endif; ?>
           <?php else: ?>
@@ -122,7 +122,7 @@ $q          = '?episode_id=' . $episodeId . '&pid=' . $pid . '&facility_id=' . $
           <?php if (!$dayLoad): ?>
             <div class="text-muted"><?= xlt('No visits on the planning date yet.') ?></div>
           <?php else: ?>
-            <?php foreach ($dayLoad as $load): ?>
+              <?php foreach ($dayLoad as $load): ?>
               <div class="d-flex justify-content-between border-bottom py-1">
                 <span><?= htmlspecialchars((string)$load['clinician_name']) ?></span>
                 <span class="text-muted"><?= (int)$load['visit_count'] ?> <?= xlt('visits') ?><?php if ((int)$load['active_count'] > 0): ?> · <?= (int)$load['active_count'] ?> <?= xlt('active') ?><?php endif; ?></span>
@@ -297,19 +297,19 @@ $q          = '?episode_id=' . $episodeId . '&pid=' . $pid . '&facility_id=' . $
           <td class="text-muted"><?= htmlspecialchars($v['clinician']) ?></td>
           <td class="text-muted small">
             <?php
-              if ($v['status'] === 'COMPLETE' && !empty($v['actual_start']) && !empty($v['actual_end'])) {
-                  $durMin = (int)((strtotime($v['actual_end']) - strtotime($v['actual_start'])) / 60);
-                  echo $durMin >= 60 ? floor($durMin / 60) . 'h ' . ($durMin % 60) . 'm' : ($durMin > 0 ? $durMin . 'm' : "â");
-              } else {
-                  echo "â";
-              }
+            if ($v['status'] === 'COMPLETE' && !empty($v['actual_start']) && !empty($v['actual_end'])) {
+                $durMin = (int)((strtotime($v['actual_end']) - strtotime($v['actual_start'])) / 60);
+                echo $durMin >= 60 ? floor($durMin / 60) . 'h ' . ($durMin % 60) . 'm' : ($durMin > 0 ? $durMin . 'm' : "â");
+            } else {
+                echo "â";
+            }
             ?>
           </td>
           <td class="text-nowrap">
             <?php if ($manifest->featureEnabled('hbc_visit') && !$isFinal): ?>
             <a href="<?= htmlspecialchars($_hbcBase . 'visit.php?visit_id=' . (int)$v['visit_id'] . '&episode_id=' . $episodeId . '&pid=' . $pid . '&facility_id=' . $facilityId) ?>"
                class="btn btn-xs btn-outline-primary" style="font-size:.72rem;padding:.15rem .4rem;">
-              <?= xlt('Open') ?>
+                <?= xlt('Open') ?>
             </a>
             <?php endif; ?>
             <?php if (!$isFinal): ?>
@@ -434,20 +434,3 @@ function openEditVisit(visitId, type, dt, winStart, winEnd, route, travel, super
 </div>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

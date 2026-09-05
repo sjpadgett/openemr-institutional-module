@@ -31,7 +31,7 @@ $action = (string)($_GET['action'] ?? '');
 $episodeRepo = new EpisodeRepository();
 $transferRepo = new TransferRepository();
 
-$csrf = CsrfUtils::collectCsrfToken();
+$csrf = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 
 $today = date('Y-m-d');
 $start = (string)($_GET['start'] ?? $today);
@@ -275,7 +275,7 @@ $href = institutional_bootstrap5_href($manifest);
       <div class="mt-3 pt-3 border-top">
         <div class="fw-semibold small mb-2"><?= xlt("Incident Reporting (date range applies)") ?></div>
         <button name="action" value="csv_al_incidents" class="btn btn-outline-warning btn-sm">
-          <?= xlt("AL Incident Report CSV") ?>
+            <?= xlt("AL Incident Report CSV") ?>
         </button>
         <div class="form-text"><?= xlt("Includes incident type, severity, mandatory report status — suitable for state regulatory submissions.") ?></div>
       </div>
@@ -286,15 +286,3 @@ $href = institutional_bootstrap5_href($manifest);
 </div>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-

@@ -30,7 +30,7 @@ final class TriageController
     /** @return array<string,mixed> */
     public function handle(int $facilityId, ?int $episodeId, ?int $userId): array
     {
-        $csrf    = CsrfUtils::collectCsrfToken();
+        $csrf    = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
         $message = '';
         $alerts  = [];
 
@@ -111,6 +111,3 @@ final class TriageController
         return ($v !== '' && is_numeric($v)) ? (float)$v : null;
     }
 }
-
-
-

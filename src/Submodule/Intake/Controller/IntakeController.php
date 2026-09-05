@@ -28,7 +28,7 @@ final class IntakeController
     /** @return array<string,mixed> */
     public function handle(int $facilityId, ?int $userId): array
     {
-        $csrf    = CsrfUtils::collectCsrfToken();
+        $csrf    = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
         $q       = trim((string)($_GET['q'] ?? ''));
         $message = '';
 
@@ -59,8 +59,3 @@ final class IntakeController
         ];
     }
 }
-
-
-
-
-

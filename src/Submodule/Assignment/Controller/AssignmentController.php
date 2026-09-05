@@ -15,8 +15,8 @@
 namespace OpenEMR\Modules\Institutional\Submodule\Assignment\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
-use OpenEMR\Modules\Institutional\Submodule\Assignment\Repository\AssignmentRepository;
 use OpenEMR\Modules\Institutional\Core\Service\AuditService;
+use OpenEMR\Modules\Institutional\Submodule\Assignment\Repository\AssignmentRepository;
 
 final class AssignmentController
 {
@@ -33,7 +33,7 @@ final class AssignmentController
      */
     public function handle(int $facilityId, ?int $userId): array
     {
-        $csrf    = CsrfUtils::collectCsrfToken();
+        $csrf    = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
         $message = '';
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -111,8 +111,3 @@ final class AssignmentController
         exit;
     }
 }
-
-
-
-
-

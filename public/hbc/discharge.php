@@ -25,7 +25,6 @@
  */
 require_once __DIR__ . '/../_bootstrap.php';
 
-use OpenEMR\Common\Csrf\CsrfUtils;
 use OpenEMR\Modules\Institutional\Core\Repository\EpisodeRepository;
 use OpenEMR\Modules\Institutional\HomeBased\Submodule\HbcDischarge\Controller\HbcDischargeController;
 use OpenEMR\Modules\Institutional\HomeBased\Submodule\HbcDischarge\Repository\HbcDischargeRepository;
@@ -183,12 +182,12 @@ $formAction  = htmlspecialchars($_hbcBase . 'discharge.php' . $q);
 
         <?php if ($currentCode): ?>
         <div class="alert alert-info py-2 mb-3 small">
-          <?= htmlspecialchars($codeInfo['icon'] ?? '') ?>
+            <?= htmlspecialchars($codeInfo['icon'] ?? '') ?>
           <strong><?= htmlspecialchars($codeInfo['label'] ?? $currentCode) ?></strong>
-          <?php if ($plan['destination'] ?? ''): ?>
+            <?php if ($plan['destination'] ?? ''): ?>
             → <?= htmlspecialchars($plan['destination']) ?>
           <?php endif; ?>
-          <?php if ($plan['decision_datetime'] ?? ''): ?>
+            <?php if ($plan['decision_datetime'] ?? ''): ?>
             · <?= htmlspecialchars(substr($plan['decision_datetime'], 0, 10)) ?>
           <?php endif; ?>
         </div>
@@ -237,7 +236,7 @@ $formAction  = htmlspecialchars($_hbcBase . 'discharge.php' . $q);
                        $plan['decision_datetime']
                            ? str_replace(' ', 'T', substr($plan['decision_datetime'], 0, 16))
                            : date('Y-m-d\TH:i')
-                   ) ?>">
+                          ) ?>">
           </div>
 
           <div class="mb-3">
@@ -271,7 +270,7 @@ $formAction  = htmlspecialchars($_hbcBase . 'discharge.php' . $q);
         <p class="text-muted small"><?= xlt('Complete Stage 1 before confirming.') ?></p>
         <?php elseif ($isPending): ?>
         <div class="alert alert-warning py-2 small">
-          <?= xlt('Hospital transfer is pending — confirm closure only if patient will not return to home-based care.') ?>
+            <?= xlt('Hospital transfer is pending — confirm closure only if patient will not return to home-based care.') ?>
         </div>
         <?php endif; ?>
 

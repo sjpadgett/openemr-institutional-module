@@ -20,10 +20,10 @@ require_once __DIR__ . '/../src/Core/Ui/partials/context_help.php';
 use OpenEMR\Common\Csrf\CsrfUtils;
 use OpenEMR\Modules\Institutional\Core\Domain\CareContext;
 use OpenEMR\Modules\Institutional\Core\Domain\TriageStandard;
+use OpenEMR\Modules\Institutional\Core\Repository\FacilityProfileRepository;
 use OpenEMR\Modules\Institutional\Core\Service\AclGuard;
 use OpenEMR\Modules\Institutional\Core\Service\FacilityManifestService;
 use OpenEMR\Modules\Institutional\Core\Service\FacilityProfileService;
-use OpenEMR\Modules\Institutional\Core\Repository\FacilityProfileRepository;
 use OpenEMR\Modules\Institutional\Operations\Submodule\Settings\Repository\SettingsRepository;
 
 if (!$manifest->featureEnabled('settings')) {
@@ -182,7 +182,7 @@ $activeStd = (string)($settings['triage_standard'] ?? 'ESI');
 $triageStandard = new TriageStandard($activeStd);
 $triageStandard->applyColorOverridesFromSettings($settings);
 
-$csrf = CsrfUtils::collectCsrfToken();
+$csrf = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 $href = institutional_bootstrap5_href($manifest);
 
 if (ob_get_level() > 0) {
@@ -1244,27 +1244,3 @@ if (ob_get_level() > 0) {
 
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

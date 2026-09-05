@@ -13,11 +13,12 @@
  */
 
 declare(strict_types=1);
+
 namespace OpenEMR\Modules\Institutional\AssistedLiving\Submodule\CarePlan\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
-use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\CarePlan\Service\CarePlanService;
 use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\CarePlan\Repository\CarePlanRepository;
+use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\CarePlan\Service\CarePlanService;
 
 final class CarePlanController
 {
@@ -33,7 +34,7 @@ final class CarePlanController
         // Generate CSRF token string using the module-standard pattern:
         // controller returns the raw token; view manually wraps it in
         // <input type="hidden" name="csrf_token_form" value="...">
-        $csrf  = CsrfUtils::collectCsrfToken();
+        $csrf  = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
         $flash = '';
         $flashType = 'success';
 
@@ -89,8 +90,3 @@ final class CarePlanController
         return $data;
     }
 }
-
-
-
-
-

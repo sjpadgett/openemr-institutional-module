@@ -26,8 +26,8 @@
 
 require_once __DIR__ . '/../_bootstrap.php';
 
-use OpenEMR\Modules\Institutional\HomeBased\Domain\HbcReferralStatus;
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Modules\Institutional\HomeBased\Domain\HbcReferralStatus;
 use OpenEMR\Modules\Institutional\HomeBased\Domain\HbcVisitStatus;
 use OpenEMR\Modules\Institutional\HomeBased\Domain\HbcVisitType;
 use OpenEMR\Modules\Institutional\HomeBased\Submodule\HbcBoard\Controller\HbcBoardController;
@@ -37,7 +37,7 @@ if (!$manifest->featureEnabled('hbc_board')) {
 }
 
 $facilityId = $_oei_facilityId ?? 1;
-$_csrf      = \OpenEMR\Common\Csrf\CsrfUtils::collectCsrfToken();
+$_csrf      = \OpenEMR\Common\Csrf\CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 $_hbcBase   = rtrim($GLOBALS['webroot'] ?? '', '/')
     . '/interface/modules/custom_modules/oe-module-institutional/public/hbc/';
 
@@ -180,7 +180,7 @@ $__bgClass = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark text-light' : 'bg-li
           </thead>
           <tbody>
           <?php foreach ($actionQueue as $aq): ?>
-            <?php $prioClass = $aq['priority_band'] === 'high' ? 'bg-danger' : ($aq['priority_band'] === 'medium' ? 'bg-warning text-dark' : 'bg-secondary'); ?>
+                <?php $prioClass = $aq['priority_band'] === 'high' ? 'bg-danger' : ($aq['priority_band'] === 'medium' ? 'bg-warning text-dark' : 'bg-secondary'); ?>
             <tr>
               <td class="fw-semibold">
                 <?= oei_fmt_patient($aq['pid'], $_names) ?>
@@ -194,10 +194,10 @@ $__bgClass = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark text-light' : 'bg-li
               </td>
               <td class="small text-muted">
                 <?php if (!empty($aq['next_visit_due_date'])): ?>
-                  <?= xlt('Due') ?>: <?= htmlspecialchars((string)$aq['next_visit_due_date']) ?>
-                  <?php if (!empty($aq['next_visit_type'])): ?> · <?= htmlspecialchars((string)$aq['next_visit_type']) ?><?php endif; ?>
+                    <?= xlt('Due') ?>: <?= htmlspecialchars((string)$aq['next_visit_due_date']) ?>
+                    <?php if (!empty($aq['next_visit_type'])): ?> · <?= htmlspecialchars((string)$aq['next_visit_type']) ?><?php endif; ?>
                 <?php else: ?>
-                  <?= xlt('No recommendation on file') ?>
+                    <?= xlt('No recommendation on file') ?>
                 <?php endif; ?>
               </td>
               <td class="text-nowrap">
@@ -242,7 +242,7 @@ $__bgClass = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark text-light' : 'bg-li
         <tbody>
         <?php foreach ($referrals as $r):
             $urgClass = strtolower($r['urgency']) !== 'routine' ? 'urgency-' . strtolower($r['urgency']) : '';
-        ?>
+            ?>
         <tr class="referral-row <?= $urgClass ?>">
           <td class="fw-semibold">
             <?= oei_fmt_patient($r['pid'], $_names) ?>
@@ -256,7 +256,7 @@ $__bgClass = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark text-light' : 'bg-li
             <?php if ($r['days_waiting'] > 3): ?>
               <span class="text-danger fw-semibold"><?= $r['days_waiting'] ?>d</span>
             <?php else: ?>
-              <?= $r['days_waiting'] ?>d
+                <?= $r['days_waiting'] ?>d
             <?php endif; ?>
           </td>
           <td>
@@ -273,7 +273,7 @@ $__bgClass = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark text-light' : 'bg-li
             <?php if ($manifest->featureEnabled('hbc_profile')): ?>
             <a href="<?= htmlspecialchars($_hbcBase . 'profile.php?episode_id=' . $r['episode_id'] . '&pid=' . $r['pid'] . '&facility_id=' . $facilityId) ?>"
                class="btn btn-xs btn-outline-secondary" style="font-size:.75rem;padding:.2rem .5rem;">
-              <?= xlt('Open') ?> →
+                <?= xlt('Open') ?> →
             </a>
             <?php endif; ?>
           </td>
@@ -326,13 +326,13 @@ $__bgClass = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark text-light' : 'bg-li
       </select>
     </div>
     <div class="row g-3" id="hbcVisitGrid">
-    <?php foreach ($visits as $v):
-        $statusClass = 'status-' . strtolower(str_replace('_', '-', $v['status']));
-        $isFinal     = HbcVisitStatus::isFinal($v['status']);
-        $nextStatus  = HbcVisitStatus::next($v['status']);
-        $timeStr     = $v['scheduled_datetime'] ? (new \DateTime($v['scheduled_datetime']))->format('H:i') : '—';
-    ?>
-    <?php $_searchBlob = strtolower(trim(implode(' ', array_filter([(string)($v['fname'] ?? ''), (string)($v['lname'] ?? ''), (string)($v['service_city'] ?? ''), (string)($v['primary_diagnosis'] ?? '')])))); ?>
+        <?php foreach ($visits as $v):
+            $statusClass = 'status-' . strtolower(str_replace('_', '-', $v['status']));
+            $isFinal     = HbcVisitStatus::isFinal($v['status']);
+            $nextStatus  = HbcVisitStatus::next($v['status']);
+            $timeStr     = $v['scheduled_datetime'] ? (new \DateTime($v['scheduled_datetime']))->format('H:i') : '—';
+            ?>
+            <?php $_searchBlob = strtolower(trim(implode(' ', array_filter([(string)($v['fname'] ?? ''), (string)($v['lname'] ?? ''), (string)($v['service_city'] ?? ''), (string)($v['primary_diagnosis'] ?? '')])))); ?>
     <div class="col-12 col-md-6 col-xl-4 hbc-visit-col" data-status="<?= htmlspecialchars((string)$v['status']) ?>" data-search="<?= htmlspecialchars($_searchBlob) ?>">
       <div class="card visit-card <?= $statusClass ?>">
         <div class="card-body py-2 px-3">
@@ -360,11 +360,11 @@ $__bgClass = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark text-light' : 'bg-li
                             : $durMin . 'm';
                     }
                 }
-              ?>
+                ?>
               <?php if ($durationStr !== ''): ?>
               <div class="visit-meta text-muted small">
                 ⏱ <?= htmlspecialchars($durationStr) ?>
-                <?php if ($v['mileage_miles'] !== null): ?>
+                    <?php if ($v['mileage_miles'] !== null): ?>
                   Â· <?= number_format((float)$v['mileage_miles'], 1) ?> mi
                 <?php endif; ?>
               </div>
@@ -372,25 +372,25 @@ $__bgClass = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark text-light' : 'bg-li
               <?php if ($v['address_line1'] || $v['service_city']): ?>
               <div class="visit-meta text-muted small mt-1">
                 📍 <?= htmlspecialchars(implode(', ', array_filter([$v['address_line1'], $v['service_city']]))) ?>
-                <?php if ($v['access_notes']): ?>
+                    <?php if ($v['access_notes']): ?>
                   <span class="text-warning" title="<?= htmlspecialchars($v['access_notes']) ?>">⚠</span>
                 <?php endif; ?>
               </div>
               <?php endif; ?>
               <?php if (!empty($v['route_sequence']) || !empty($v['window_start_datetime']) || !empty($v['window_end_datetime']) || !empty($v['travel_notes'])): ?>
               <div class="visit-meta text-muted small mt-1">
-                <?php if (!empty($v['route_sequence'])): ?>#<?= (int)$v['route_sequence'] ?><?php endif; ?>
-                <?php if (!empty($v['window_start_datetime']) || !empty($v['window_end_datetime'])): ?>
+                    <?php if (!empty($v['route_sequence'])): ?>#<?= (int)$v['route_sequence'] ?><?php endif; ?>
+                    <?php if (!empty($v['window_start_datetime']) || !empty($v['window_end_datetime'])): ?>
                   · <?= htmlspecialchars(trim((!empty($v['window_start_datetime']) ? (new DateTime($v['window_start_datetime']))->format('H:i') : '') . ' – ' . (!empty($v['window_end_datetime']) ? (new DateTime($v['window_end_datetime']))->format('H:i') : ''), ' –')) ?>
                 <?php endif; ?>
-                <?php if (!empty($v['travel_notes'])): ?>
+                    <?php if (!empty($v['travel_notes'])): ?>
                   <div>🚗 <?= htmlspecialchars(mb_strimwidth((string)$v['travel_notes'], 0, 42, '…')) ?></div>
                 <?php endif; ?>
               </div>
               <?php endif; ?>
               <?php if ($v['outcome_summary']): ?>
               <div class="visit-meta small mt-1 fst-italic text-muted">
-                <?= htmlspecialchars(mb_strimwidth($v['outcome_summary'], 0, 60, '…')) ?>
+                    <?= htmlspecialchars(mb_strimwidth($v['outcome_summary'], 0, 60, '…')) ?>
               </div>
               <?php endif; ?>
             </div>
@@ -547,29 +547,3 @@ function advanceVisit(btn) {
 
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

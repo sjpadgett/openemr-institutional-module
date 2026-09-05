@@ -23,9 +23,8 @@
 require_once __DIR__ . '/../_bootstrap.php';
 
 use OpenEMR\Common\Csrf\CsrfUtils;
-use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\ResidentIntake\Controller\ResidentIntakeController;
 use OpenEMR\Modules\Institutional\AssistedLiving\Domain\CareLevel;
-use OpenEMR\Modules\Institutional\AssistedLiving\Domain\FallRiskLevel;
+use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\ResidentIntake\Controller\ResidentIntakeController;
 
 if (!$manifest->featureEnabled('al_intake')) {
     oei_exit_with_alert(xlt('Resident Intake is not enabled.'), 'info');
@@ -60,7 +59,7 @@ if (isset($_GET['search'])) {
 $controller = new ResidentIntakeController();
 $data = $controller->handle($facilityId, $userId);
 $result = $data['result'];
-$_intakeCsrf = CsrfUtils::collectCsrfToken();
+$_intakeCsrf = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 
 // PRG: redirect to Profile hub immediately after successful admission
 if ($result['submitted'] && $result['success']) {
@@ -336,15 +335,3 @@ if (morseScore && morseLabel) {
   <?= institutional_bootstrap5_js_tag() ?>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-

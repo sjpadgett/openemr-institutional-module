@@ -22,7 +22,6 @@ require_once __DIR__ . '/../_bootstrap.php';
 
 use OpenEMR\Common\Csrf\CsrfUtils;
 use OpenEMR\Modules\Institutional\HomeBased\Submodule\HbcCommLog\Controller\HbcCommLogController;
-use OpenEMR\Modules\Institutional\HomeBased\Submodule\HbcCommLog\Repository\HbcCommLogRepository;
 
 if (!$manifest->featureEnabled('hbc_comm_log')) {
     oei_exit_with_alert(xlt('Communication Log is not enabled.'), 'info');
@@ -41,7 +40,7 @@ $_hbcBase = rtrim($GLOBALS['webroot'] ?? '', '/')
 $controller = new HbcCommLogController();
 $data       = $controller->handle($episodeId, $pid, $facilityId, $userId);
 
-$_oei_csrf  = CsrfUtils::collectCsrfToken();
+$_oei_csrf  = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 $pageTitle  = xlt('Communication Log');
 $activePage = 'comm_log';
 $__bgClass  = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark' : 'bg-light';
@@ -88,7 +87,7 @@ $roleColors = [
 <div class="container-fluid p-3">
 
 <?php if ($episodeId > 0): ?>
-<?php require __DIR__ . '/../../src/HomeBased/Ui/partials/hbc_patient_nav.php'; ?>
+    <?php require __DIR__ . '/../../src/HomeBased/Ui/partials/hbc_patient_nav.php'; ?>
 <?php else: ?>
 <div class="mb-3">
   <a href="<?= htmlspecialchars($_hbcBase . 'board.php?facility_id=' . $facilityId) ?>"
@@ -146,12 +145,12 @@ $roleColors = [
 </div>
 
 <div id="commList">
-<?php foreach ($data['entries'] as $e):
-    $icon = $commTypeIcons[$e['comm_type']] ?? '📋';
-    $roleBadge = $roleColors[$e['contact_role']] ?? 'bg-secondary';
-    $roleLabel = $data['contact_roles'][$e['contact_role']] ?? $e['contact_role'];
-    $typeLabel = $data['comm_types'][$e['comm_type']] ?? $e['comm_type'];
-?>
+    <?php foreach ($data['entries'] as $e):
+        $icon = $commTypeIcons[$e['comm_type']] ?? '📋';
+        $roleBadge = $roleColors[$e['contact_role']] ?? 'bg-secondary';
+        $roleLabel = $data['contact_roles'][$e['contact_role']] ?? $e['contact_role'];
+        $typeLabel = $data['comm_types'][$e['comm_type']] ?? $e['comm_type'];
+        ?>
 <div class="card comm-card mb-2 <?= $e['followup_needed'] ? 'followup' : '' ?>"
      data-role="<?= htmlspecialchars($e['contact_role']) ?>"
      data-followup="<?= $e['followup_needed'] ? '1' : '0' ?>">
@@ -174,8 +173,8 @@ $roleColors = [
         </div>
         <?php if ($e['contact_name']): ?>
         <div class="small text-muted">
-          <?= htmlspecialchars($e['contact_name']) ?>
-          <?php if ($e['contact_phone']): ?>
+            <?= htmlspecialchars($e['contact_name']) ?>
+            <?php if ($e['contact_phone']): ?>
             · <?= htmlspecialchars($e['contact_phone']) ?>
           <?php endif; ?>
         </div>
@@ -188,7 +187,7 @@ $roleColors = [
         <?php endif; ?>
         <?php if ($e['outcome']): ?>
         <div class="small mt-1 text-muted fst-italic">
-          <?= xlt('Outcome') ?>: <?= htmlspecialchars($e['outcome']) ?>
+            <?= xlt('Outcome') ?>: <?= htmlspecialchars($e['outcome']) ?>
         </div>
         <?php endif; ?>
         <?php if ($e['followup_note']): ?>
@@ -311,12 +310,3 @@ $roleColors = [
 </div>
 </body>
 </html>
-
-
-
-
-
-
-
-
-

@@ -15,10 +15,10 @@
 namespace OpenEMR\Modules\Institutional\Shared\Submodule\AdtLite\Service;
 
 use OpenEMR\Modules\Institutional\Core\Repository\EpisodeRepository;
+use OpenEMR\Modules\Institutional\Operations\Submodule\Hl7Adt\Service\AdtNotificationService;
 use OpenEMR\Modules\Institutional\Shared\Submodule\AdtLite\Repository\LocationHistoryRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\AdtLite\Repository\LocationRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\BedMgmt\Repository\EpisodeLocationRepository;
-use OpenEMR\Modules\Institutional\Operations\Submodule\Hl7Adt\Service\AdtNotificationService;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Triage\Service\VitalsSchedulerService;
 
 final class AdtService

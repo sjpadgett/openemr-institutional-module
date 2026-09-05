@@ -15,8 +15,8 @@
 namespace OpenEMR\Modules\Institutional\ObservationStay\Submodule\ObsCore\Service;
 
 use OpenEMR\Modules\Institutional\Core\Repository\EpisodeRepository;
-use OpenEMR\Modules\Institutional\Operations\Submodule\Hl7Adt\Service\AdtNotificationService;
 use OpenEMR\Modules\Institutional\ObservationStay\Submodule\ObsProtocols\Service\ObsProtocolEngine;
+use OpenEMR\Modules\Institutional\Operations\Submodule\Hl7Adt\Service\AdtNotificationService;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Tasks\Service\TaskService;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Triage\Service\VitalsSchedulerService;
 

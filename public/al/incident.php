@@ -23,8 +23,8 @@
 require_once __DIR__ . '/../_bootstrap.php';
 
 use OpenEMR\Common\Csrf\CsrfUtils;
-use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\IncidentReport\Controller\IncidentController;
 use OpenEMR\Modules\Institutional\AssistedLiving\Domain\IncidentType;
+use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\IncidentReport\Controller\IncidentController;
 
 if (!$manifest->featureEnabled('al_incident')) {
     oei_exit_with_alert(xlt('Incident Reports is not enabled.'), 'info');
@@ -37,7 +37,7 @@ $episodeId  = (int)($_GET['episode_id'] ?? 0);
 $controller = new IncidentController();
 $data = $controller->handle($facilityId, $userId);
 
-$_oei_csrf = CsrfUtils::collectCsrfToken();
+$_oei_csrf = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 $pageTitle = xlt('Incident Reports');
 
 $activePage  = 'incident';
@@ -197,12 +197,3 @@ require __DIR__ . '/../../src/AssistedLiving/Ui/partials/al_resident_nav.php';
 </div>
 </body>
 </html>
-
-
-
-
-
-
-
-
-

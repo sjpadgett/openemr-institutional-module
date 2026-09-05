@@ -28,7 +28,7 @@ final class BhBoardingController
     /** @return array<string,mixed> */
     public function handle(int $facilityId, int $episodeId, int $pid, ?int $eid, ?int $userId): array
     {
-        $csrf    = CsrfUtils::collectCsrfToken();
+        $csrf    = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
         $message = '';
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -84,8 +84,3 @@ final class BhBoardingController
         ];
     }
 }
-
-
-
-
-

@@ -16,10 +16,8 @@ declare(strict_types=1);
 
 namespace OpenEMR\Modules\Institutional\Inpatient\Submodule\IpFallRisk\Controller;
 
-use OpenEMR\Common\Csrf\CsrfUtils;
 use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\FallRisk\Controller\FallRiskController;
 use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\FallRisk\Repository\FallRiskRepository;
-use OpenEMR\Modules\Institutional\AssistedLiving\Domain\FallRiskLevel;
 
 /**
  * IpFallRiskController

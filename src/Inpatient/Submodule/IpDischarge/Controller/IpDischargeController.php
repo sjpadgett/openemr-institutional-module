@@ -67,7 +67,7 @@ final class IpDischargeController
     /** @return array<string,mixed> */
     public function handle(int $episodeId, int $pid, int $facilityId, ?int $userId): array
     {
-        $csrf   = CsrfUtils::collectCsrfToken();
+        $csrf   = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
         $flash  = '';
         $error  = '';
 
@@ -182,6 +182,3 @@ final class IpDischargeController
         return [$flash, ''];
     }
 }
-
-
-

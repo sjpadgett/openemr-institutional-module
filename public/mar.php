@@ -15,13 +15,13 @@
 require_once __DIR__ . '/_bootstrap.php';
 
 use OpenEMR\Modules\Institutional\Core\Repository\EpisodeRepository;
+use OpenEMR\Modules\Institutional\Core\Repository\UserRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Mar\Controller\MarController;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Mar\Repository\MarAdministrationRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Mar\Repository\MarOrderRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Mar\Service\AllergyService;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Mar\Service\MarService;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Tasks\Repository\TaskRepository;
-use OpenEMR\Modules\Institutional\Core\Repository\UserRepository;
 
 if (!$manifest->featureEnabled('mar')) {
     die(xlt('MAR is disabled by manifest'));
@@ -560,10 +560,10 @@ function mar_rx_review_meta(array $rx, array $orderVocab): array
                 <div class="card-header"><?= xlt('Overdue / Pending Medications — All Episodes') ?></div>
                 <?php
             // Batch-fetch patient names for overdue list
-            $_marOverduePids = array_unique(array_map('intval', array_column($data['overdue'] ?? [], 'pid')));
-            $_marOverdueNames = (!empty($_marOverduePids) && function_exists('oei_patient_names'))
+                $_marOverduePids = array_unique(array_map('intval', array_column($data['overdue'] ?? [], 'pid')));
+                $_marOverdueNames = (!empty($_marOverduePids) && function_exists('oei_patient_names'))
                 ? oei_patient_names($_marOverduePids) : [];
-            ?>
+                ?>
             <?php if (empty($data['overdue'])): ?>
                     <div class="card-body text-success"><?= xlt('No overdue pending medications.') ?></div>
                 <?php else: ?>
@@ -672,24 +672,24 @@ function mar_rx_review_meta(array $rx, array $orderVocab): array
 
             <!-- ── Medication Reconciliation panel ────────────────── -->
             <?php if ($view === 'episode' && !$isPrint && !empty($data['rx_prescriptions'])): ?>
-            <?php
-            $rxPendingReview = 0;
-            $rxMappedCleanly = 0;
-            $rxNeedReview = 0;
-            foreach ($data['rx_prescriptions'] as $__rxCounterRow) {
-                $rxIdCounter = (int)($__rxCounterRow['id'] ?? 0);
-                if (isset($data['imported_rx_ids'][$rxIdCounter])) {
-                    continue;
+                <?php
+                $rxPendingReview = 0;
+                $rxMappedCleanly = 0;
+                $rxNeedReview = 0;
+                foreach ($data['rx_prescriptions'] as $__rxCounterRow) {
+                    $rxIdCounter = (int)($__rxCounterRow['id'] ?? 0);
+                    if (isset($data['imported_rx_ids'][$rxIdCounter])) {
+                        continue;
+                    }
+                    $rxPendingReview++;
+                    $__meta = mar_rx_review_meta($__rxCounterRow, $orderVocab);
+                    if (!empty($__meta['needs_review'])) {
+                        $rxNeedReview++;
+                    } else {
+                        $rxMappedCleanly++;
+                    }
                 }
-                $rxPendingReview++;
-                $__meta = mar_rx_review_meta($__rxCounterRow, $orderVocab);
-                if (!empty($__meta['needs_review'])) {
-                    $rxNeedReview++;
-                } else {
-                    $rxMappedCleanly++;
-                }
-            }
-            ?>
+                ?>
             <div class="card shadow-sm mb-3 no-print border-primary">
                 <div class="card-header bg-primary text-white d-flex align-items-center justify-content-between py-2 flex-wrap gap-2">
                     <span class="fw-semibold">💊 <?= xlt('Medication Reconciliation — Active Prescriptions') ?></span>

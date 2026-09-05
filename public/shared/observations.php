@@ -172,7 +172,7 @@ if ($episodeId === 0) {
                             <span class="fw-semibold"><?= htmlspecialchars($patName) ?></span>
                             <span class="text-muted small"><?= xlt('Episode') ?> #<?= $eid ?></span>
                             <span class="badge bg-danger ms-1">
-        <?= count($epRows) ?> <?= xlt('flagged') ?>
+                    <?= count($epRows) ?> <?= xlt('flagged') ?>
       </span>
                             <a href="<?= $episodeUrl ?>" class="btn btn-sm btn-outline-primary ms-auto">
                                 <?= xlt('Full history') ?> &rarr;
@@ -199,17 +199,17 @@ if ($episodeId === 0) {
                                         default => 'source-manual',
                                     };
                                     $valStr = '';
-                                    if ($row['value_numeric'] !== null) {
-                                        $valStr = rtrim(rtrim(number_format((float)$row['value_numeric'], 3, '.', ''), '0'), '.');
-                                        if (!empty($row['unit'])) {
-                                            $valStr .= ' ' . $row['unit'];
-                                        }
-                                    } elseif (!empty($row['value_text'])) {
-                                        $valStr = (string)$row['value_text'];
-                                    }
+    if ($row['value_numeric'] !== null) {
+        $valStr = rtrim(rtrim(number_format((float)$row['value_numeric'], 3, '.', ''), '0'), '.');
+        if (!empty($row['unit'])) {
+            $valStr .= ' ' . $row['unit'];
+        }
+    } elseif (!empty($row['value_text'])) {
+        $valStr = (string)$row['value_text'];
+    }
                                     $loStr = $row['alert_low'] !== null ? number_format((float)$row['alert_low'], 1) : '—';
                                     $hiStr = $row['alert_high'] !== null ? number_format((float)$row['alert_high'], 1) : '—';
-                                    ?>
+    ?>
                                     <tr class="obs-row-flagged">
                                         <td class="text-muted text-nowrap">
                                             <?= htmlspecialchars(substr((string)($row['observed_datetime'] ?? ''), 0, 16)) ?>
@@ -225,7 +225,7 @@ if ($episodeId === 0) {
                                         </td>
                                         <td>
             <span class="badge <?= $srcClass ?>" style="font-size:.65rem">
-              <?= htmlspecialchars($src) ?>
+                                    <?= htmlspecialchars($src) ?>
             </span>
                                         </td>
                                     </tr>
@@ -548,17 +548,17 @@ $qBase = '?episode_id=' . $episodeId . '&pid=' . $pid . '&facility_id=' . $facil
                                 default => 'source-manual',
                             };
                             $valStr = '';
-                            if ($row['value_numeric'] !== null) {
-                                $valStr = rtrim(rtrim(number_format((float)$row['value_numeric'], 3, '.', ''), '0'), '.');
-                                if (!empty($row['unit'])) {
-                                    $valStr .= ' ' . $row['unit'];
-                                }
-                            } elseif (!empty($row['value_text'])) {
-                                $valStr = (string)$row['value_text'];
-                            }
+    if ($row['value_numeric'] !== null) {
+        $valStr = rtrim(rtrim(number_format((float)$row['value_numeric'], 3, '.', ''), '0'), '.');
+        if (!empty($row['unit'])) {
+            $valStr .= ' ' . $row['unit'];
+        }
+    } elseif (!empty($row['value_text'])) {
+        $valStr = (string)$row['value_text'];
+    }
                             $loStr = $row['alert_low'] !== null ? number_format((float)$row['alert_low'], 1) : '—';
                             $hiStr = $row['alert_high'] !== null ? number_format((float)$row['alert_high'], 1) : '—';
-                            ?>
+    ?>
                             <tr class="<?= $isFlagged ? 'obs-row-flagged' : '' ?>">
                                 <td class="text-muted text-nowrap">
                                     <?= htmlspecialchars(substr((string)($row['observed_datetime'] ?? ''), 0, 16)) ?>
@@ -574,7 +574,7 @@ $qBase = '?episode_id=' . $episodeId . '&pid=' . $pid . '&facility_id=' . $facil
                                 </td>
                                 <td>
             <span class="badge <?= $srcClass ?>" style="font-size:.65rem">
-              <?= htmlspecialchars($src) ?>
+                            <?= htmlspecialchars($src) ?>
             </span>
                                     <?php if (!empty($row['device_id'])): ?>
                                         <span class="text-muted ms-1" style="font-size:.7rem"

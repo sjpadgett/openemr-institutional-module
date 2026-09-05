@@ -16,8 +16,8 @@ declare(strict_types=1);
 
 namespace OpenEMR\Modules\Institutional\Submodule\Mar\Service;
 
-use OpenEMR\Modules\Institutional\Submodule\Mar\Repository\MarOrderRepository;
 use OpenEMR\Modules\Institutional\Submodule\Mar\Repository\MarAdministrationRepository;
+use OpenEMR\Modules\Institutional\Submodule\Mar\Repository\MarOrderRepository;
 use OpenEMR\Modules\Institutional\Submodule\Tasks\Repository\TaskRepository;
 
 /**

@@ -53,7 +53,7 @@ $controller = new IpVitalsController();
 $data       = $controller->handle($episodeId, $pid, $facilityId, $userId);
 $thr        = $data['thresholds'];
 
-$_oei_csrf = CsrfUtils::collectCsrfToken();
+$_oei_csrf = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 $pageTitle  = xlt('Vitals Monitoring');
 $__bgClass  = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark' : 'bg-light';
 $activePage = 'vitals';
@@ -331,18 +331,3 @@ $activePage = 'vitals';
 <?= institutional_bootstrap5_js_tag() ?>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

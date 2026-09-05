@@ -13,6 +13,7 @@
  */
 
 declare(strict_types=1);
+
 namespace OpenEMR\Modules\Institutional\AssistedLiving\Submodule\CarePlan\Service;
 
 use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\CarePlan\Repository\CarePlanRepository;

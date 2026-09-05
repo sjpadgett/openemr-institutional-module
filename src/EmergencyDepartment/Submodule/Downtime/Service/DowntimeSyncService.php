@@ -17,8 +17,8 @@ declare(strict_types=1);
 namespace OpenEMR\Modules\Institutional\EmergencyDepartment\Submodule\Downtime\Service;
 
 use OpenEMR\Modules\Institutional\Core\Repository\EpisodeRepository;
-use OpenEMR\Modules\Institutional\Shared\Submodule\Triage\Repository\TriageRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Tasks\Repository\TaskRepository;
+use OpenEMR\Modules\Institutional\Shared\Submodule\Triage\Repository\TriageRepository;
 
 /**
  * DowntimeSyncService

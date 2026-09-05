@@ -14,11 +14,11 @@
 
 require_once __DIR__ . '/_bootstrap.php';
 
+use OpenEMR\Common\Csrf\CsrfUtils;
 use OpenEMR\Modules\Institutional\Core\Repository\EpisodeRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\EpisodeDocuments\Controller\EpisodeDocumentController;
 use OpenEMR\Modules\Institutional\Shared\Submodule\EpisodeDocuments\Repository\EpisodeDocumentRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\EpisodeDocuments\Service\EpisodeDocumentService;
-use OpenEMR\Common\Csrf\CsrfUtils;
 
 if (!$manifest->featureEnabled('episode_documents')) {
     die(xlt('Episode Documents is disabled by manifest'));
@@ -80,7 +80,7 @@ $service    = new EpisodeDocumentService($repo);
 $controller = new EpisodeDocumentController($repo, $service);
 $data       = $controller->handle($episodeId, $pid, $facilityId, $userId);
 
-$csrf = CsrfUtils::collectCsrfToken();
+$csrf = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 $_edocPids = array_values(array_unique(array_filter(array_map(fn($e)=>(int)($e['pid']??0), $episodes??[]))));
 $_edocPatientNames = oei_patient_names($_edocPids);
 $href = institutional_bootstrap5_href($manifest);
@@ -373,18 +373,3 @@ dropZone.addEventListener('drop', e => {
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

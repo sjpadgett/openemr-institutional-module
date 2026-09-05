@@ -46,7 +46,7 @@ $patient    = $data['patient'];
 $mfsItems   = $data['mfs_items'];
 $prefill    = $data['prefill'];
 
-$_oei_csrf  = CsrfUtils::collectCsrfToken();
+$_oei_csrf  = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 $pageTitle  = xlt('Fall Risk Assessment (Morse)');
 $activePage = 'fall_risk';
 $__bgClass  = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark' : 'bg-light';
@@ -90,7 +90,7 @@ if (function_exists('sqlQuery') && $episodeId > 0) {
 
 <?php if (!empty($data['flash'])): ?>
 <div class="alert alert-<?= str_contains($data['flash'], xlt('Error')) ? 'danger' : 'success' ?> py-2 mb-3">
-  <?= htmlspecialchars($data['flash']) ?>
+    <?= htmlspecialchars($data['flash']) ?>
 </div>
 <?php endif; ?>
 
@@ -116,7 +116,7 @@ if (function_exists('sqlQuery') && $episodeId > 0) {
           <div class="card mfs-item-card mb-2">
             <div class="card-body py-2">
               <div class="fw-semibold small mb-1"><?= htmlspecialchars(xlt($item['label'])) ?></div>
-              <?php foreach ($item['options'] as $val => $optLabel): ?>
+                <?php foreach ($item['options'] as $val => $optLabel): ?>
               <div class="form-check form-check-inline">
                 <input class="form-check-input mfs-radio" type="radio"
                        name="mfs_<?= htmlspecialchars($item['key']) ?>"
@@ -127,7 +127,7 @@ if (function_exists('sqlQuery') && $episodeId > 0) {
                        onchange="updateScore()">
                 <label class="form-check-label small"
                        for="mfs_<?= htmlspecialchars($item['key']) ?>_<?= $val ?>">
-                  <?= htmlspecialchars(xlt($optLabel)) ?> (<?= $val ?>)
+                    <?= htmlspecialchars(xlt($optLabel)) ?> (<?= $val ?>)
                 </label>
               </div>
               <?php endforeach; ?>
@@ -175,7 +175,7 @@ if (function_exists('sqlQuery') && $episodeId > 0) {
             <td><?= htmlspecialchars(substr((string)($h['assessed_datetime']??''),0,10)) ?></td>
             <td><?= (int)($h['total_score']??0) ?></td>
             <td><span class="risk-<?= htmlspecialchars($h['risk_level']??'LOW') ?>">
-              <?= htmlspecialchars(FallRiskLevel::label($h['risk_level']??'LOW')) ?>
+                <?= htmlspecialchars(FallRiskLevel::label($h['risk_level']??'LOW')) ?>
             </span></td>
           </tr>
           <?php endforeach; ?>
@@ -210,12 +210,3 @@ window.addEventListener('load', updateScore);
 <?= institutional_bootstrap5_js_tag() ?>
 </body>
 </html>
-
-
-
-
-
-
-
-
-

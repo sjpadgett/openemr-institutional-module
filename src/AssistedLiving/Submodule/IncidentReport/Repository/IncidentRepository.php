@@ -13,6 +13,7 @@
  */
 
 declare(strict_types=1);
+
 namespace OpenEMR\Modules\Institutional\AssistedLiving\Submodule\IncidentReport\Repository;
 
 final class IncidentRepository

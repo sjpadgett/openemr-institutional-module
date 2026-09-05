@@ -16,10 +16,10 @@ declare(strict_types=1);
 
 namespace OpenEMR\Modules\Institutional\AssistedLiving\Submodule\ResidentProfile\Controller;
 
-use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\ResidentProfile\Repository\ResidentProfileRepository;
+use OpenEMR\Modules\Institutional\AssistedLiving\Domain\AdlLevel;
 use OpenEMR\Modules\Institutional\AssistedLiving\Domain\CareLevel;
 use OpenEMR\Modules\Institutional\AssistedLiving\Domain\FallRiskLevel;
-use OpenEMR\Modules\Institutional\AssistedLiving\Domain\AdlLevel;
+use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\ResidentProfile\Repository\ResidentProfileRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Observations\Repository\SharedObservationRepository;
 
 /**

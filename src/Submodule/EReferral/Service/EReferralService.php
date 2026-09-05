@@ -16,9 +16,9 @@ declare(strict_types=1);
 
 namespace OpenEMR\Modules\Institutional\Submodule\EReferral\Service;
 
+use OpenEMR\Modules\Institutional\Shared\Submodule\Mar\Repository\MarOrderRepository;
 use OpenEMR\Modules\Institutional\Submodule\EReferral\Repository\EReferralRepository;
 use OpenEMR\Modules\Institutional\Submodule\FacilityDirectory\Repository\FacilityDirectoryRepository;
-use OpenEMR\Modules\Institutional\Shared\Submodule\Mar\Repository\MarOrderRepository;
 
 /**
  * E-Referral Service.

@@ -13,11 +13,12 @@
  */
 
 declare(strict_types=1);
+
 namespace OpenEMR\Modules\Institutional\AssistedLiving\Submodule\ResidentIntake\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
-use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\ResidentIntake\Service\ResidentIntakeService;
 use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\ResidentIntake\Repository\ResidentIntakeRepository;
+use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\ResidentIntake\Service\ResidentIntakeService;
 
 final class ResidentIntakeController
 {

@@ -13,6 +13,7 @@
  */
 
 declare(strict_types=1);
+
 namespace OpenEMR\Modules\Institutional\HomeBased\Submodule\HbcDischarge\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
@@ -63,7 +64,7 @@ final class HbcDischargeController
     /** @return array<string,mixed> */
     public function handle(int $episodeId, int $pid, int $facilityId, ?int $userId): array
     {
-        $csrf   = CsrfUtils::collectCsrfToken();
+        $csrf   = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
         $flash  = '';
         $error  = '';
 
@@ -178,6 +179,3 @@ final class HbcDischargeController
         return [$flash, ''];
     }
 }
-
-
-

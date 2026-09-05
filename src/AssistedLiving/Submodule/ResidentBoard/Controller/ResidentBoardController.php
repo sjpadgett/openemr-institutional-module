@@ -16,8 +16,8 @@ declare(strict_types=1);
 
 namespace OpenEMR\Modules\Institutional\AssistedLiving\Submodule\ResidentBoard\Controller;
 
-use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\ResidentBoard\Service\ResidentBoardService;
 use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\ResidentBoard\Repository\ResidentBoardRepository;
+use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\ResidentBoard\Service\ResidentBoardService;
 
 /**
  * ResidentBoardController — thin request handler for public/al/board.php

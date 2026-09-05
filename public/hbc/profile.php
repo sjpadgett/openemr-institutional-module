@@ -23,8 +23,8 @@
 require_once __DIR__ . '/../_bootstrap.php';
 
 use OpenEMR\Modules\Institutional\HomeBased\Domain\HbcReferralStatus;
-use OpenEMR\Modules\Institutional\HomeBased\Domain\HbcVisitType;
 use OpenEMR\Modules\Institutional\HomeBased\Domain\HbcVisitStatus;
+use OpenEMR\Modules\Institutional\HomeBased\Domain\HbcVisitType;
 use OpenEMR\Modules\Institutional\HomeBased\Submodule\HbcProfile\Controller\HbcProfileController;
 
 if (!$manifest->featureEnabled('hbc_profile')) {
@@ -145,15 +145,15 @@ $addressParts = array_filter([
       </div>
       <?php if ($h['primary_diagnosis']): ?>
       <div class="text-white-50 mt-1" style="font-size:.9rem;">
-        <?= xlt('Dx') ?>: <strong class="text-white"><?= htmlspecialchars($h['primary_diagnosis']) ?></strong>
-        <?php if ($h['primary_icd10']): ?>
+            <?= xlt('Dx') ?>: <strong class="text-white"><?= htmlspecialchars($h['primary_diagnosis']) ?></strong>
+            <?php if ($h['primary_icd10']): ?>
           <span class="opacity-75 ms-1">(<?= htmlspecialchars($h['primary_icd10']) ?>)</span>
         <?php endif; ?>
       </div>
       <?php endif; ?>
       <?php if ($h['clinician_name']): ?>
       <div class="text-white-50 mt-1" style="font-size:.85rem;">
-        <?= xlt('Clinician') ?>: <strong class="text-white"><?= htmlspecialchars($h['clinician_name']) ?></strong>
+            <?= xlt('Clinician') ?>: <strong class="text-white"><?= htmlspecialchars($h['clinician_name']) ?></strong>
       </div>
       <?php endif; ?>
       <div class="mt-2">
@@ -167,10 +167,10 @@ $addressParts = array_filter([
       <?php endif; ?>
       <?php if ($h['caregiver_name']): ?>
         <span>👤 <?= htmlspecialchars($h['caregiver_name']) ?>
-          <?php if ($h['caregiver_phone']): ?>
+            <?php if ($h['caregiver_phone']): ?>
             · <?= htmlspecialchars($h['caregiver_phone']) ?>
           <?php endif; ?>
-          <?php if ($h['caregiver_relationship']): ?>
+            <?php if ($h['caregiver_relationship']): ?>
             (<?= htmlspecialchars($h['caregiver_relationship']) ?>)
           <?php endif; ?>
         </span>
@@ -216,7 +216,7 @@ $addressParts = array_filter([
               · <span class="badge <?= HbcVisitType::badge((string)$serviceSnapshot['last_visit_type']) ?>"><?= htmlspecialchars(HbcVisitType::short((string)$serviceSnapshot['last_visit_type'])) ?></span>
             <?php endif; ?>
           </div>
-          <?php if (!empty($serviceSnapshot['last_visit_outcome'])): ?>
+            <?php if (!empty($serviceSnapshot['last_visit_outcome'])): ?>
           <div class="text-muted mt-1"><?= htmlspecialchars(mb_strimwidth((string)$serviceSnapshot['last_visit_outcome'], 0, 120, '…')) ?></div>
           <?php endif; ?>
         </div>
@@ -241,7 +241,7 @@ $addressParts = array_filter([
             <?= htmlspecialchars((string)$serviceSnapshot['cert_period_end']) ?>
             <?php
               $certDays = $serviceSnapshot['cert_days_remaining'];
-              if ($certDays !== null):
+            if ($certDays !== null):
                 if ($certDays < 0): ?>
                   <span class="badge bg-danger ms-1"><?= xlt('Expired') ?></span>
                 <?php elseif ($certDays <= 7): ?>
@@ -253,22 +253,22 @@ $addressParts = array_filter([
                 <?php endif;
               endif; ?>
           </div>
-          <?php if ($serviceSnapshot['authorized_visits_per_week'] !== null): ?>
+            <?php if ($serviceSnapshot['authorized_visits_per_week'] !== null): ?>
           <div class="mt-1">
             <span class="text-muted"><?= xlt('Auth') ?>:</span>
             <strong><?= (int)$serviceSnapshot['authorized_visits_per_week'] ?></strong>/<?= xlt('wk') ?>
             &middot;
             <span class="text-muted"><?= xlt('Used') ?>:</span>
             <strong><?= (int)$serviceSnapshot['cert_visit_count'] ?></strong>
-            <?= xlt('in') ?> <?= (int)$serviceSnapshot['cert_weeks_elapsed'] ?> <?= xlt('wks') ?>
-            <?php
-              $authPW = (int)$serviceSnapshot['authorized_visits_per_week'];
-              $weeks  = max(1, (int)$serviceSnapshot['cert_weeks_elapsed']);
-              $expected = $authPW * $weeks;
-              $actual   = (int)$serviceSnapshot['cert_visit_count'];
-              if ($expected > 0):
-                $pct = round($actual / $expected * 100);
-            ?>
+                <?= xlt('in') ?> <?= (int)$serviceSnapshot['cert_weeks_elapsed'] ?> <?= xlt('wks') ?>
+                <?php
+                $authPW = (int)$serviceSnapshot['authorized_visits_per_week'];
+                $weeks  = max(1, (int)$serviceSnapshot['cert_weeks_elapsed']);
+                $expected = $authPW * $weeks;
+                $actual   = (int)$serviceSnapshot['cert_visit_count'];
+                if ($expected > 0):
+                    $pct = round($actual / $expected * 100);
+                    ?>
             <div class="progress mt-1" style="height:5px;">
               <div class="progress-bar <?= $pct < 70 ? 'bg-warning' : 'bg-success' ?>"
                    style="width:<?= min(100, $pct) ?>%"></div>
@@ -319,7 +319,7 @@ $addressParts = array_filter([
         <?php if ($manifest->featureEnabled('hbc_schedule')): ?>
         <a href="<?= htmlspecialchars($_hbcBase . 'schedule.php' . $q) ?>"
            class="btn btn-xs btn-outline-secondary" style="font-size:.72rem;padding:.15rem .4rem;">
-          <?= xlt('Schedule') ?>
+            <?= xlt('Schedule') ?>
         </a>
         <?php endif; ?>
       </div>
@@ -336,27 +336,27 @@ $addressParts = array_filter([
           <div class="fw-semibold">
             <?= htmlspecialchars((new \DateTime($nextVisit['scheduled_datetime']))->format('D d M Y H:i')) ?>
           </div>
-          <?php if ($nextVisit['clinician_name']): ?>
+            <?php if ($nextVisit['clinician_name']): ?>
           <div class="text-muted small mt-1">
-            <?= htmlspecialchars($nextVisit['clinician_name']) ?>
+                <?= htmlspecialchars($nextVisit['clinician_name']) ?>
           </div>
           <?php endif; ?>
-          <?php if (!empty($nextVisit['route_sequence']) || !empty($nextVisit['window_start_datetime']) || !empty($nextVisit['window_end_datetime'])): ?>
+            <?php if (!empty($nextVisit['route_sequence']) || !empty($nextVisit['window_start_datetime']) || !empty($nextVisit['window_end_datetime'])): ?>
           <div class="text-muted small mt-1">
-            <?php if (!empty($nextVisit['route_sequence'])): ?>#<?= (int)$nextVisit['route_sequence'] ?><?php endif; ?>
-            <?php if (!empty($nextVisit['window_start_datetime']) || !empty($nextVisit['window_end_datetime'])): ?>
+                <?php if (!empty($nextVisit['route_sequence'])): ?>#<?= (int)$nextVisit['route_sequence'] ?><?php endif; ?>
+                <?php if (!empty($nextVisit['window_start_datetime']) || !empty($nextVisit['window_end_datetime'])): ?>
               · <?= xlt('Window') ?>
-              <?= htmlspecialchars(trim((!empty($nextVisit['window_start_datetime']) ? (new DateTime($nextVisit['window_start_datetime']))->format('H:i') : '') . ' – ' . (!empty($nextVisit['window_end_datetime']) ? (new DateTime($nextVisit['window_end_datetime']))->format('H:i') : ''), ' –')) ?>
+                    <?= htmlspecialchars(trim((!empty($nextVisit['window_start_datetime']) ? (new DateTime($nextVisit['window_start_datetime']))->format('H:i') : '') . ' – ' . (!empty($nextVisit['window_end_datetime']) ? (new DateTime($nextVisit['window_end_datetime']))->format('H:i') : ''), ' –')) ?>
             <?php endif; ?>
           </div>
           <?php endif; ?>
-          <?php if (!empty($nextVisit['travel_notes'])): ?>
+            <?php if (!empty($nextVisit['travel_notes'])): ?>
           <div class="text-muted small mt-1">🚗 <?= htmlspecialchars($nextVisit['travel_notes']) ?></div>
           <?php endif; ?>
-          <?php if ($manifest->featureEnabled('hbc_visit') && !HbcVisitStatus::isFinal((string)$nextVisit['status'])): ?>
+            <?php if ($manifest->featureEnabled('hbc_visit') && !HbcVisitStatus::isFinal((string)$nextVisit['status'])): ?>
           <div class="mt-2">
             <a href="<?= htmlspecialchars($_hbcBase . 'visit.php?visit_id=' . $nextVisit['visit_id'] . '&episode_id=' . $episodeId . '&pid=' . $pid . '&facility_id=' . $facilityId) ?>" class="btn btn-sm btn-outline-primary py-0">
-              <?= xlt('Open Visit') ?>
+                <?= xlt('Open Visit') ?>
             </a>
           </div>
           <?php endif; ?>
@@ -383,31 +383,31 @@ $addressParts = array_filter([
       </div>
       <div class="card-body small">
         <?php if ($vitals): $v = $vitals; ?>
-          <?php if ($v['bp_systolic'] !== null): ?>
+            <?php if ($v['bp_systolic'] !== null): ?>
           <div class="mb-1">
             <span class="text-muted"><?= xlt('BP') ?>:</span>
             <strong class="<?= ($v['bp_systolic'] > 180 || $v['bp_systolic'] < 80) ? 'text-danger' : '' ?>">
-              <?= $v['bp_systolic'] ?>/<?= $v['bp_diastolic'] ?> mmHg
+                <?= $v['bp_systolic'] ?>/<?= $v['bp_diastolic'] ?> mmHg
             </strong>
           </div>
           <?php endif; ?>
-          <?php if ($v['hr'] !== null): ?>
+            <?php if ($v['hr'] !== null): ?>
           <div class="mb-1">
             <span class="text-muted"><?= xlt('HR') ?>:</span>
             <strong class="<?= ($v['hr'] > 120 || $v['hr'] < 45) ? 'text-danger' : '' ?>">
-              <?= $v['hr'] ?> bpm
+                <?= $v['hr'] ?> bpm
             </strong>
           </div>
           <?php endif; ?>
-          <?php if ($v['spo2'] !== null): ?>
+            <?php if ($v['spo2'] !== null): ?>
           <div class="mb-1">
             <span class="text-muted"><?= xlt('SpO₂') ?>:</span>
             <strong class="<?= $v['spo2'] < 90 ? 'text-danger' : ($v['spo2'] < 94 ? 'text-warning' : '') ?>">
-              <?= $v['spo2'] ?>%
+                <?= $v['spo2'] ?>%
             </strong>
           </div>
           <?php endif; ?>
-          <?php if ($v['weight_kg'] !== null): ?>
+            <?php if ($v['weight_kg'] !== null): ?>
           <div class="mb-1">
             <span class="text-muted"><?= xlt('Wt') ?>:</span>
             <strong><?= number_format($v['weight_kg'], 1) ?> kg</strong>
@@ -436,15 +436,15 @@ $addressParts = array_filter([
         <?php if ($tasks): ?>
         <table class="table table-sm mb-0">
           <tbody>
-          <?php foreach ($tasks as $t):
-              $overdue = !empty($t['due_datetime']) && $t['due_datetime'] < date('Y-m-d H:i:s');
-          ?>
+            <?php foreach ($tasks as $t):
+                $overdue = !empty($t['due_datetime']) && $t['due_datetime'] < date('Y-m-d H:i:s');
+                ?>
           <tr class="<?= $overdue ? 'table-danger' : '' ?>">
             <td style="font-size:.82rem;">
               <span class="badge text-bg-light border"><?= htmlspecialchars($t['task_type'] ?? '') ?></span>
             </td>
             <td class="text-muted small">
-              <?= htmlspecialchars(substr((string)($t['due_datetime'] ?? ''), 0, 10)) ?>
+                <?= htmlspecialchars(substr((string)($t['due_datetime'] ?? ''), 0, 10)) ?>
             </td>
           </tr>
           <?php endforeach; ?>
@@ -470,25 +470,25 @@ $addressParts = array_filter([
         <?php if ($manifest->featureEnabled('care_plan')): ?>
         <a href="<?= htmlspecialchars($_pubBase . 'shared/care_plan.php' . $q) ?>"
            class="btn btn-xs btn-outline-secondary" style="font-size:.72rem;padding:.15rem .4rem;">
-          <?= xlt('Edit') ?>
+            <?= xlt('Edit') ?>
         </a>
         <?php endif; ?>
       </div>
       <div class="card-body small">
         <?php $cp = $carePlan; $total = $cp['counts']['goals'] + $cp['counts']['activities']; ?>
         <?php if ($total > 0): ?>
-          <?php $pct = $total > 0 ? round($cp['counts']['completed'] / $total * 100) : 0; ?>
+            <?php $pct = $total > 0 ? round($cp['counts']['completed'] / $total * 100) : 0; ?>
           <div class="progress mb-2" style="height:6px;">
             <div class="progress-bar bg-success" style="width:<?= $pct ?>%"></div>
           </div>
           <div class="text-muted mb-2">
             <?= $cp['counts']['completed'] ?>/<?= $total ?> <?= xlt('items completed') ?> (<?= $pct ?>%)
           </div>
-          <?php foreach (array_slice($cp['goals'], 0, 4) as $g): ?>
+            <?php foreach (array_slice($cp['goals'], 0, 4) as $g): ?>
           <div class="d-flex gap-2 mb-1 align-items-start">
             <span class="badge text-bg-light border text-muted"><?= xlt('Goal') ?></span>
             <span class="<?= strtolower($g['plan_status'] ?? '') === 'completed' ? 'text-decoration-line-through text-muted' : '' ?>">
-              <?= htmlspecialchars((string)($g['description'] ?? '')) ?>
+                <?= htmlspecialchars((string)($g['description'] ?? '')) ?>
             </span>
           </div>
           <?php endforeach; ?>
@@ -589,7 +589,7 @@ $addressParts = array_filter([
   <div class="card-body">
     <div class="d-flex flex-wrap gap-2">
       <?php
-      $links = [
+        $links = [
         ['hbc_schedule',    xlt('Schedule Visit'), '📅', $_hbcBase . 'schedule.php' . $q],
         ['hbc_visit',       xlt('Visit Workspace'), '🩺', $nextVisit && !empty($nextVisit['visit_id']) ? $_hbcBase . 'visit.php?visit_id=' . $nextVisit['visit_id'] . '&episode_id=' . $episodeId . '&pid=' . $pid . '&facility_id=' . $facilityId : ''],
         ['care_plan',       xlt('Care Plan'),      '🎯', $_pubBase . 'shared/care_plan.php' . $q],
@@ -602,14 +602,14 @@ $addressParts = array_filter([
         ['al_incident',     xlt('Incidents'),      '🚨', $_hbcBase . 'incident.php' . $q],
         ['mar',             xlt('MAR'),            '💊', $_pubBase . 'mar.php?facility_id=' . $facilityId . '&episode_id=' . $episodeId],
         ['hbc_discharge',   xlt('Discharge'),      '🚪', $_hbcBase . 'discharge.php' . $q],
-      ];
-      foreach ($links as [$feature, $label, $icon, $url]):
-          if (!$manifest->featureEnabled($feature) || $url === '') continue;
-      ?>
+        ];
+        foreach ($links as [$feature, $label, $icon, $url]):
+            if (!$manifest->featureEnabled($feature) || $url === '') continue;
+            ?>
       <a href="<?= htmlspecialchars($url) ?>" class="btn btn-sm btn-outline-secondary">
-        <?= $icon ?> <?= $label ?>
+            <?= $icon ?> <?= $label ?>
       </a>
-      <?php endforeach; ?>
+        <?php endforeach; ?>
     </div>
   </div>
 </div>
@@ -637,33 +637,33 @@ $addressParts = array_filter([
       <?php foreach ($data['observations'] as $_obsRow): ?>
       <tr class="<?= !empty($_obsRow['is_flagged']) ? 'table-danger' : '' ?>">
         <td class="fw-semibold">
-          <?= htmlspecialchars((string)($_obsRow['display_name'] ?? $_obsRow['obs_type_code'] ?? '')) ?>
-          <?php if (!empty($_obsRow['is_flagged'])): ?>
+            <?= htmlspecialchars((string)($_obsRow['display_name'] ?? $_obsRow['obs_type_code'] ?? '')) ?>
+            <?php if (!empty($_obsRow['is_flagged'])): ?>
             <span class="badge bg-danger ms-1" style="font-size:.65rem">&#9888; <?= xlt('Alert') ?></span>
           <?php endif; ?>
         </td>
         <td class="<?= !empty($_obsRow['is_flagged']) ? 'text-danger fw-bold' : '' ?>">
-          <?php if ($_obsRow['value_numeric'] !== null): ?>
-            <?= htmlspecialchars(rtrim(rtrim(number_format((float)$_obsRow['value_numeric'], 3, '.', ''), '0'), '.')) ?>
-            <?php if (!empty($_obsRow['unit'])): ?>
+            <?php if ($_obsRow['value_numeric'] !== null): ?>
+                <?= htmlspecialchars(rtrim(rtrim(number_format((float)$_obsRow['value_numeric'], 3, '.', ''), '0'), '.')) ?>
+                <?php if (!empty($_obsRow['unit'])): ?>
               <span class="text-muted"><?= htmlspecialchars((string)$_obsRow['unit']) ?></span>
             <?php endif; ?>
           <?php elseif (!empty($_obsRow['value_text'])): ?>
-            <?= htmlspecialchars((string)$_obsRow['value_text']) ?>
+              <?= htmlspecialchars((string)$_obsRow['value_text']) ?>
           <?php else: ?>
             <span class="text-muted">&#8212;</span>
           <?php endif; ?>
         </td>
         <td class="text-muted text-nowrap">
-          <?= htmlspecialchars(substr((string)($_obsRow['observed_datetime'] ?? ''), 0, 16)) ?>
+            <?= htmlspecialchars(substr((string)($_obsRow['observed_datetime'] ?? ''), 0, 16)) ?>
         </td>
         <td>
-          <?php
-          $_srcType  = (string)($_obsRow['source_type'] ?? 'MANUAL');
-          $_srcBadge = ($_srcType === 'FHIR')   ? 'bg-primary'
+            <?php
+            $_srcType  = (string)($_obsRow['source_type'] ?? 'MANUAL');
+            $_srcBadge = ($_srcType === 'FHIR')   ? 'bg-primary'
                      : (($_srcType === 'DEVICE') ? 'bg-success'
                      : (($_srcType === 'IMPORT') ? 'bg-info text-dark' : 'bg-secondary'));
-          ?>
+            ?>
           <span class="badge <?= $_srcBadge ?>" style="font-size:.65rem">
             <?= htmlspecialchars($_srcType) ?>
           </span>

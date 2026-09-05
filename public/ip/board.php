@@ -305,7 +305,7 @@ function ip_los_badge(string $status): string
           <span class="badge text-bg-light border">
             <?= htmlspecialchars((string)($r['workflow_status'] ?? '—')) ?>
           </span>
-          <?php if ($manifest->featureEnabled('observations') && !empty($r['obs_flagged_count'])): ?>
+            <?php if ($manifest->featureEnabled('observations') && !empty($r['obs_flagged_count'])): ?>
           <a href="<?= htmlspecialchars($_oei_ip_base . '../shared/observations.php?episode_id=' . $eId . '&pid=' . $pid . '&facility_id=' . $facilityId) ?>"
              class="badge bg-warning text-dark text-decoration-none ms-1"
              title="<?= xlt('Flagged observations in last 24h') ?>">

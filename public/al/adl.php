@@ -22,8 +22,8 @@
 require_once __DIR__ . '/../_bootstrap.php';
 
 use OpenEMR\Common\Csrf\CsrfUtils;
-use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\AdlTracking\Controller\AdlController;
 use OpenEMR\Modules\Institutional\AssistedLiving\Domain\AdlLevel;
+use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\AdlTracking\Controller\AdlController;
 
 if (!$manifest->featureEnabled('al_adl')) {
     oei_exit_with_alert(xlt('ADL Tracking is not enabled.'), 'info');
@@ -52,7 +52,7 @@ $levelOptions = [
     AdlLevel::DID_NOT_OCCUR    => xlt('8 — Did Not Occur'),
 ];
 
-$_oei_csrf = CsrfUtils::collectCsrfToken();
+$_oei_csrf = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 $pageTitle = xlt('ADL Charting');
 
 $activePage  = 'adl';
@@ -177,12 +177,3 @@ require __DIR__ . '/../../src/AssistedLiving/Ui/partials/al_resident_nav.php';
 </div>
 </body>
 </html>
-
-
-
-
-
-
-
-
-

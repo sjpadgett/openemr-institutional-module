@@ -73,7 +73,7 @@ foreach ($allowedContextKeys as $__ctxKey) {
 if (empty($allContexts)) {
     $allContexts = CareContext::all();
 }
-$csrf = CsrfUtils::collectCsrfToken();
+$csrf = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 $href = institutional_bootstrap5_href($manifest);
 
 // Feature -> short label + Bootstrap badge variant
@@ -335,16 +335,16 @@ $featureMeta = [
                                 <!-- Full Access — horizontal layout -->
                                 <div class="ctx-card-body">
             <span style="font-size:1.4rem;line-height:1;">
-                <?= htmlspecialchars((string)($meta['icon'] ?? '')) ?>
+                                <?= htmlspecialchars((string)($meta['icon'] ?? '')) ?>
             </span>
                                     <div class="flex-grow-1">
                                         <div class="d-flex align-items-center gap-2 mb-1">
                                             <span class="fw-semibold"><?= htmlspecialchars((string)($meta['label'] ?? $key)) ?></span>
                                             <span class="badge text-bg-primary ctx-tag">
-                  <?= xlt('All submodules') ?>
+                                <?= xlt('All submodules') ?>
                 </span>
                 <span class="badge text-bg-light border ctx-tag">
-                  <?= count(array_filter($manifest->features)) ?> <?= xlt('features enabled') ?>
+                                <?= count(array_filter($manifest->features)) ?> <?= xlt('features enabled') ?>
                 </span>
                                         </div>
                                         <div class="ctx-audience">
@@ -362,7 +362,7 @@ $featureMeta = [
                                 <div class="ctx-card-body">
                                     <div class="d-flex align-items-start justify-content-between mb-2">
               <span style="font-size:1.5rem;line-height:1;">
-                <?= htmlspecialchars((string)($meta['icon'] ?? '')) ?>
+                                <?= htmlspecialchars((string)($meta['icon'] ?? '')) ?>
               </span>
                                         <div class="ctx-radio">
                                             <div class="ctx-radio-dot"></div>
@@ -386,7 +386,7 @@ $featureMeta = [
                                             <div class="d-flex flex-wrap ctx-tags">
                                                 <?php foreach ($tagsDisplay as $tag): ?>
                                                     <span class="badge text-bg-<?= htmlspecialchars($tag['color']) ?> ctx-tag">
-                        <?= htmlspecialchars($tag['label']) ?>
+                                                    <?= htmlspecialchars($tag['label']) ?>
                   </span>
                                                 <?php endforeach; ?>
                                                 <?php if ($hiddenCount > 0): ?>
@@ -442,9 +442,9 @@ $featureMeta = [
 
             var ctxLabels = {
                 <?php foreach ($allContexts as $key => $meta): ?>
-                <?= json_encode($key) ?>: <?= json_encode(
+                    <?= json_encode($key) ?>: <?= json_encode(
                     (string)($meta['icon'] ?? '') . ' ' . (string)($meta['label'] ?? $key)
-                ) ?>,
+                    ) ?>,
                 <?php endforeach; ?>
             };
 
@@ -509,24 +509,3 @@ $featureMeta = [
     </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

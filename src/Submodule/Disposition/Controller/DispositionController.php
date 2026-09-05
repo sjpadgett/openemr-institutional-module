@@ -17,7 +17,6 @@ namespace OpenEMR\Modules\Institutional\Submodule\Disposition\Controller;
 use OpenEMR\Common\Csrf\CsrfUtils;
 use OpenEMR\Modules\Institutional\Submodule\Disposition\Repository\DispositionRepository;
 use OpenEMR\Modules\Institutional\Submodule\Disposition\Repository\EpisodeEventRepository;
-use OpenEMR\Modules\Institutional\Core\Repository\EpisodeRepository;
 
 final class DispositionController
 {
@@ -29,7 +28,7 @@ final class DispositionController
     /** @return array<string,mixed> */
     public function handle(int $facilityId, int $episodeId, int $pid, ?int $eid, ?int $userId): array
     {
-        $csrf = CsrfUtils::collectCsrfToken();
+        $csrf = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
         $message = '';
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -68,8 +67,3 @@ final class DispositionController
         ];
     }
 }
-
-
-
-
-

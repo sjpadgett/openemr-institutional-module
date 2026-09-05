@@ -20,6 +20,7 @@ use OpenEMR\Common\Csrf\CsrfUtils;
 use OpenEMR\Modules\Institutional\Inpatient\Domain\AdmissionType;
 use OpenEMR\Modules\Institutional\Inpatient\Domain\HospitalService;
 use OpenEMR\Modules\Institutional\Inpatient\Submodule\IpAdmission\Service\IpAdmissionService;
+
 /**
  * IpAdmissionController
  *
@@ -41,7 +42,7 @@ final class IpAdmissionController
      */
     public function handle(int $facilityId, int $userId): array
     {
-        $csrf   = CsrfUtils::collectCsrfToken();
+        $csrf   = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
         $result = ['submitted' => false, 'success' => false, 'episode_id' => 0, 'error' => ''];
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -63,9 +64,3 @@ final class IpAdmissionController
         ];
     }
 }
-
-
-
-
-
-

@@ -18,6 +18,7 @@ require_once __DIR__ . '/_bootstrap.php';
 $pageTitle = xlt('Facility Directory');
 require __DIR__ . '/../src/Core/Ui/partials/page_title.php';
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Core\Service\FacilityProfileService;
 use OpenEMR\Modules\Institutional\Operations\Submodule\FacilityDirectory\Repository\FacilityDirectoryRepository;
 
@@ -54,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 
-$csrf = CsrfUtils::collectCsrfToken();
+$csrf = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 $rows = $repo->listActive($facilityId);
 $internalFacilities = $facilityProfiles->listOpenEmrFacilities(true);
 $institutionalFacilities = [];
@@ -107,13 +108,13 @@ $serviceTypes = [
         </thead>
         <tbody>
           <?php foreach ($internalFacilities as $__facility) :
-              $__fid = (int)$__facility['id'];
-              $__profile = $institutionalFacilities[$__fid] ?? null;
-              $__enabled = $__profile ? !empty($__profile['configured']) : false;
-              $__display = $__profile['display_name'] ?? ((string)($__facility['name'] ?? ('Facility ' . $__fid)));
-              $__defaultCtx = $__profile['facility_default_context'] ?? xlt('Not configured');
-              $__homePage = $__profile['facility_home_page'] ?? '';
-          ?>
+                $__fid = (int)$__facility['id'];
+                $__profile = $institutionalFacilities[$__fid] ?? null;
+                $__enabled = $__profile ? !empty($__profile['configured']) : false;
+                $__display = $__profile['display_name'] ?? ((string)($__facility['name'] ?? ('Facility ' . $__fid)));
+                $__defaultCtx = $__profile['facility_default_context'] ?? xlt('Not configured');
+                $__homePage = $__profile['facility_home_page'] ?? '';
+                ?>
             <tr<?= $__fid === $facilityId ? ' class="table-primary"' : '' ?>>
               <td>
                 <div class="fw-semibold">#<?= $__fid ?> — <?= htmlspecialchars($__display) ?></div>
@@ -243,12 +244,3 @@ $serviceTypes = [
 </div>
 </body>
 </html>
-
-
-
-
-
-
-
-
-

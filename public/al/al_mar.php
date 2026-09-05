@@ -22,7 +22,6 @@
 
 require_once __DIR__ . '/../_bootstrap.php';
 
-use OpenEMR\Common\Csrf\CsrfUtils;
 use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\AlMar\Controller\AlMarController;
 
 if (!$manifest->featureEnabled('al_mar')) {
@@ -254,15 +253,15 @@ require __DIR__ . '/../../src/AssistedLiving/Ui/partials/al_resident_nav.php';
         <td class="text-center <?= $d['is_today'] ? 'today-col' : '' ?>">
                 <?php if ($slots): ?>
                     <?php foreach ($slots as $slot): ?>
-            <?php
-            $_alSlotIsHA  = (bool)($slot['is_high_alert'] ?? false);
-            $_alNeedsCosign = $_alSlotIsHA
+                        <?php
+                        $_alSlotIsHA  = (bool)($slot['is_high_alert'] ?? false);
+                        $_alNeedsCosign = $_alSlotIsHA
                               && ($slot['outcome'] ?? '') === 'GIVEN'
                               && empty($slot['co_sign_user_id']);
-            $_alHasCosign   = $_alSlotIsHA
+                        $_alHasCosign   = $_alSlotIsHA
                               && ($slot['outcome'] ?? '') === 'GIVEN'
                               && !empty($slot['co_sign_user_id']);
-            ?>
+                        ?>
             <button type="button"
                     class="btn btn-xs cell-slot mb-1 btn-outline-<?= $outcomeBadge[$slot['outcome']] ?? 'secondary' ?>"
                     style="font-size:.68rem;padding:.1rem .3rem;"
@@ -275,7 +274,7 @@ require __DIR__ . '/../../src/AssistedLiving/Ui/partials/al_resident_nav.php';
               <?php elseif ($slot['outcome'] === 'PENDING'): ?>…
               <?php endif; ?>
             </button>
-            <?php if ($_alNeedsCosign): ?>
+                        <?php if ($_alNeedsCosign): ?>
             <button type="button" class="btn btn-xs mb-1 btn-warning d-block"
                     style="font-size:.6rem;padding:.1rem .25rem;"
                     onclick="openCoSignModal(<?= (int)($slot['id'] ?? 0) ?>)"
@@ -351,7 +350,7 @@ require __DIR__ . '/../../src/AssistedLiving/Ui/partials/al_resident_nav.php';
                     $_alPrnHasCosign   = $_alPrnIsHA
                                         && ($slot['outcome'] ?? '') === 'GIVEN'
                                         && !empty($slot['co_sign_user_id']);
-                ?>
+                    ?>
           <button type="button"
                   class="btn btn-xs cell-slot mb-1 btn-outline-<?= $outcomeBadge[$slot['outcome']] ?? 'secondary' ?>"
                   style="font-size:.68rem;padding:.1rem .3rem;"
@@ -359,7 +358,7 @@ require __DIR__ . '/../../src/AssistedLiving/Ui/partials/al_resident_nav.php';
                   title="<?= htmlspecialchars($slot['outcome'] . ' ' . substr($slot['scheduled_datetime'], 11, 5)) ?>">
                     <?= substr($slot['scheduled_datetime'], 11, 5) ?>
           </button>
-          <?php if ($_alPrnNeedsCosign): ?>
+                    <?php if ($_alPrnNeedsCosign): ?>
           <button type="button" class="btn btn-xs mb-1 btn-warning d-block"
                   style="font-size:.6rem;padding:.1rem .25rem;"
                   onclick="openCoSignModal(<?= (int)($slot['id'] ?? 0) ?>)"
@@ -414,7 +413,7 @@ require __DIR__ . '/../../src/AssistedLiving/Ui/partials/al_resident_nav.php';
             <option value=""><?= xlt('— Select —') ?></option>
             <?php foreach ($_alMarStaff as $csu): ?>
             <option value="<?= (int)$csu['id'] ?>">
-              <?= htmlspecialchars((string)($csu['name'] ?? '')) ?>
+                <?= htmlspecialchars((string)($csu['name'] ?? '')) ?>
             </option>
             <?php endforeach; ?>
           </select>
@@ -615,7 +614,7 @@ require __DIR__ . '/../../src/AssistedLiving/Ui/partials/al_resident_nav.php';
                   <option value=""><?= xlt('— None —') ?></option>
                   <?php foreach ($_alMarStaff as $wu): ?>
                   <option value="<?= (int)$wu['id'] ?>">
-                    <?= htmlspecialchars((string)($wu['name'] ?? '')) ?>
+                        <?= htmlspecialchars((string)($wu['name'] ?? '')) ?>
                   </option>
                   <?php endforeach; ?>
                 </select>

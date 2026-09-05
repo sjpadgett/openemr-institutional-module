@@ -45,7 +45,7 @@ $data          = $controller->handle($episodeId, $pid, $facilityId, $userId);
 // Patient context resolved by HbcVitalsController.
 $hbcNavPatient = $data['patient'] ?? null;
 
-$_oei_csrf  = CsrfUtils::collectCsrfToken();
+$_oei_csrf  = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 $pageTitle  = xlt('Vitals Monitoring');
 $activePage = 'vitals';
 $__bgClass  = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark' : 'bg-light';
@@ -155,23 +155,23 @@ $q = '?episode_id=' . $episodeId . '&pid=' . $pid . '&facility_id=' . $facilityI
           <tr>
             <td class="text-nowrap small"><?= htmlspecialchars(substr((string)($v['noted_datetime']??''),0,16)) ?></td>
             <td class="<?= ($v['bp_systolic']!==null && ($v['bp_systolic']>160||$v['bp_systolic']<90)) ? 'text-danger fw-semibold':'' ?>">
-              <?= $v['bp_systolic']!==null ? $v['bp_systolic'].'/'.$v['bp_diastolic'] : '—' ?>
+                <?= $v['bp_systolic']!==null ? $v['bp_systolic'].'/'.$v['bp_diastolic'] : '—' ?>
             </td>
             <td class="<?= ($v['hr']!==null&&($v['hr']>110||$v['hr']<50))?'text-danger':'' ?>">
-              <?= $v['hr'] ?? '—' ?>
+                <?= $v['hr'] ?? '—' ?>
             </td>
             <td class="<?= ($v['spo2']!==null&&$v['spo2']<93)?'text-danger fw-semibold':'' ?>">
-              <?= $v['spo2']!==null ? $v['spo2'].'%' : '—' ?>
+                <?= $v['spo2']!==null ? $v['spo2'].'%' : '—' ?>
             </td>
             <td class="<?= ($v['temp_f']!==null&&($v['temp_f']>100.4||$v['temp_f']<96.8))?'text-danger':'' ?>">
-              <?= $v['temp_f']!==null ? number_format((float)$v['temp_f'],1).'°' : '—' ?>
+                <?= $v['temp_f']!==null ? number_format((float)$v['temp_f'],1).'°' : '—' ?>
             </td>
             <td><?= $v['weight_kg']!==null ? number_format((float)$v['weight_kg'],1) : '—' ?></td>
           </tr>
           <?php endforeach; ?>
           <?php if (empty($data['history'])): ?>
           <tr><td colspan="6" class="text-muted small py-3 text-center">
-            <?= xlt('No vitals recorded yet.') ?>
+                <?= xlt('No vitals recorded yet.') ?>
           </td></tr>
           <?php endif; ?>
           </tbody>
@@ -184,15 +184,3 @@ $q = '?episode_id=' . $episodeId . '&pid=' . $pid . '&facility_id=' . $facilityI
 <?= institutional_bootstrap5_js_tag() ?>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-

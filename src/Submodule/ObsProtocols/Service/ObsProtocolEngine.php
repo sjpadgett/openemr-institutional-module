@@ -14,8 +14,8 @@
 
 namespace OpenEMR\Modules\Institutional\Submodule\ObsProtocols\Service;
 
-use OpenEMR\Modules\Institutional\Submodule\ObsProtocols\Repository\ProtocolRepository;
 use OpenEMR\Modules\Institutional\Submodule\ObsProtocols\Repository\ObsPlanRepository;
+use OpenEMR\Modules\Institutional\Submodule\ObsProtocols\Repository\ProtocolRepository;
 use OpenEMR\Modules\Institutional\Submodule\Tasks\Repository\TaskRepository;
 
 final class ObsProtocolEngine

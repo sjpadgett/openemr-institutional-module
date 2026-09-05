@@ -35,7 +35,7 @@ final class HbcProfileController
     {
         $flash = '';
         $error = '';
-        $csrf  = CsrfUtils::collectCsrfToken();
+        $csrf  = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
@@ -90,11 +90,3 @@ final class HbcProfileController
         ];
     }
 }
-
-
-
-
-
-
-
-

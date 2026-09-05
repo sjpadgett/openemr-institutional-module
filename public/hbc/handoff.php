@@ -25,9 +25,9 @@
  */
 require_once __DIR__ . '/../_bootstrap.php';
 
+use OpenEMR\Modules\Institutional\AssistedLiving\Domain\FallRiskLevel;
 use OpenEMR\Modules\Institutional\HomeBased\Domain\HbcVisitType;
 use OpenEMR\Modules\Institutional\HomeBased\Submodule\HbcHandoff\Controller\HbcHandoffController;
-use OpenEMR\Modules\Institutional\AssistedLiving\Domain\FallRiskLevel;
 
 if (!$manifest->featureEnabled('hbc_handoff')) {
     oei_exit_with_alert(xlt('HBC Handoff is not enabled.'), 'info');
@@ -182,7 +182,7 @@ $dispLabel = [
             $epId       = (int)$r['episode_id'];
             $epPid      = (int)$r['pid'];
             $profUrl    = $_hbc_base . 'profile.php?episode_id=' . $epId . '&pid=' . $epPid . '&facility_id=' . $facilityId;
-        ?>
+            ?>
         <tr class="<?= $rowClass ?>">
           <!-- Patient -->
           <td>
@@ -194,7 +194,7 @@ $dispLabel = [
             </span>
             <?php if ($urg !== 'ROUTINE'): ?>
             <span class="badge bg-<?= $urgBadge[$urg] ?? 'secondary' ?> ms-1" style="font-size:.6rem;">
-              <?= htmlspecialchars($urg) ?>
+                <?= htmlspecialchars($urg) ?>
             </span>
             <?php endif; ?>
             <div class="text-muted" style="font-size:.7rem;">
@@ -219,7 +219,7 @@ $dispLabel = [
             </div>
             <?php if ($r['service_address_line1'] ?? ''): ?>
             <div class="text-muted" style="font-size:.7rem;">
-              <?= htmlspecialchars(mb_strimwidth((string)$r['service_address_line1'], 0, 30, '…')) ?>
+                <?= htmlspecialchars(mb_strimwidth((string)$r['service_address_line1'], 0, 30, '…')) ?>
             </div>
             <?php endif; ?>
           </td>
@@ -242,7 +242,7 @@ $dispLabel = [
             ?>
             <?php if ($bpS !== null): ?>
             <div class="vitals-str <?= $bpAlert  ? 'text-danger fw-bold' : '' ?>">
-              <?= htmlspecialchars("{$bpS}/{$bpD}") ?>
+                <?= htmlspecialchars("{$bpS}/{$bpD}") ?>
             </div>
             <?php endif; ?>
             <?php if ($hr !== null): ?>
@@ -260,7 +260,7 @@ $dispLabel = [
             <?php endif; ?>
             <?php if ($r['vitals_datetime'] ?? ''): ?>
             <div class="text-muted" style="font-size:.65rem;">
-              <?= htmlspecialchars(substr($r['vitals_datetime'], 5, 11)) ?>
+                <?= htmlspecialchars(substr($r['vitals_datetime'], 5, 11)) ?>
             </div>
             <?php endif; ?>
           </td>
@@ -269,14 +269,14 @@ $dispLabel = [
           <td>
             <?php if ($r['next_visit_datetime'] ?? ''): ?>
             <div class="text-nowrap">
-              <?php
-              $nvDt = new \DateTime($r['next_visit_datetime']);
-              echo htmlspecialchars($nvDt->format('D d M H:i'));
-              ?>
+                <?php
+                $nvDt = new \DateTime($r['next_visit_datetime']);
+                echo htmlspecialchars($nvDt->format('D d M H:i'));
+                ?>
             </div>
             <div class="text-muted" style="font-size:.7rem;">
-              <?= htmlspecialchars(HbcVisitType::short((string)($r['next_visit_type'] ?? ''))) ?>
-              <?php if (trim((string)($r['next_visit_clinician'] ?? ''))): ?>
+                <?= htmlspecialchars(HbcVisitType::short((string)($r['next_visit_type'] ?? ''))) ?>
+                <?php if (trim((string)($r['next_visit_clinician'] ?? ''))): ?>
                 · <?= htmlspecialchars(trim((string)$r['next_visit_clinician'])) ?>
               <?php endif; ?>
             </div>
@@ -312,12 +312,12 @@ $dispLabel = [
           <td>
             <?php
               $certEndStr = (string)($r['cert_period_end'] ?? '');
-              if ($certEndStr !== '' && strtotime($certEndStr) !== false):
+            if ($certEndStr !== '' && strtotime($certEndStr) !== false):
                 $certDaysLeft = (int)((strtotime($certEndStr) - time()) / 86400);
-            ?>
+                ?>
             <div class="text-nowrap" style="font-size:.75rem;">
-              <?= htmlspecialchars(substr($certEndStr, 5)) ?>
-              <?php if ($certDaysLeft < 0): ?>
+                <?= htmlspecialchars(substr($certEndStr, 5)) ?>
+                <?php if ($certDaysLeft < 0): ?>
                 <span class="badge bg-danger" style="font-size:.6rem;"><?= xlt('Exp') ?></span>
               <?php elseif ($certDaysLeft <= 7): ?>
                 <span class="badge bg-danger" style="font-size:.6rem;"><?= $certDaysLeft ?>d</span>
@@ -325,9 +325,9 @@ $dispLabel = [
                 <span class="badge bg-warning text-dark" style="font-size:.6rem;"><?= $certDaysLeft ?>d</span>
               <?php endif; ?>
             </div>
-            <?php if (($r['authorized_visits_per_week'] ?? null) !== null): ?>
+                <?php if (($r['authorized_visits_per_week'] ?? null) !== null): ?>
             <div class="text-muted" style="font-size:.65rem;">
-              <?= (int)$r['authorized_visits_per_week'] ?>/<?= xlt('wk') ?>
+                    <?= (int)$r['authorized_visits_per_week'] ?>/<?= xlt('wk') ?>
             </div>
             <?php endif; ?>
             <?php else: ?>
@@ -347,7 +347,7 @@ $dispLabel = [
           <!-- Flags -->
           <td>
             <?php foreach ($flagIcons as $key => [$icon, $label]): ?>
-            <?php if (!empty($r[$key])): ?>
+                <?php if (!empty($r[$key])): ?>
             <div class="flag-chip"><?= $icon ?> <?= htmlspecialchars($label) ?></div>
             <?php endif; ?>
             <?php endforeach; ?>
@@ -357,11 +357,11 @@ $dispLabel = [
           <td>
             <?php if ($r['pending_disposition'] ?? ''): ?>
             <span class="badge bg-warning text-dark" style="font-size:.65rem;">
-              <?= htmlspecialchars($dispLabel[$r['pending_disposition']] ?? $r['pending_disposition']) ?>
+                <?= htmlspecialchars($dispLabel[$r['pending_disposition']] ?? $r['pending_disposition']) ?>
             </span>
-            <?php if ($r['pending_destination'] ?? ''): ?>
+                <?php if ($r['pending_destination'] ?? ''): ?>
             <div class="text-muted" style="font-size:.65rem;">
-              <?= htmlspecialchars(mb_strimwidth((string)$r['pending_destination'], 0, 25, '…')) ?>
+                    <?= htmlspecialchars(mb_strimwidth((string)$r['pending_destination'], 0, 25, '…')) ?>
             </div>
             <?php endif; ?>
             <?php else: ?>
@@ -379,7 +379,7 @@ $dispLabel = [
 
   <?php if ($isPrint): ?>
   <div class="small text-muted mt-4">
-    <?= xlt('Printed') ?>: <?= htmlspecialchars($vm['printed']) ?>
+        <?= xlt('Printed') ?>: <?= htmlspecialchars($vm['printed']) ?>
     &mdash; <?= xlt('Facility') ?> #<?= htmlspecialchars((string)$facilityId) ?>
     &mdash; oe-module-institutional
   </div>

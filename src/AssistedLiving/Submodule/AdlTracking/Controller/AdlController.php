@@ -13,11 +13,12 @@
  */
 
 declare(strict_types=1);
+
 namespace OpenEMR\Modules\Institutional\AssistedLiving\Submodule\AdlTracking\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
-use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\AdlTracking\Service\AdlService;
 use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\AdlTracking\Repository\AdlRepository;
+use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\AdlTracking\Service\AdlService;
 
 final class AdlController
 {

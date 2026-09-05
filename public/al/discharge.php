@@ -28,7 +28,6 @@
 
 require_once __DIR__ . '/../_bootstrap.php';
 
-use OpenEMR\Common\Csrf\CsrfUtils;
 use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\AlDischarge\Controller\AlDischargeController;
 use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\AlDischarge\Repository\AlDischargeRepository;
 use OpenEMR\Modules\Institutional\Core\Repository\EpisodeRepository;

@@ -28,22 +28,22 @@ use OpenEMR\Common\Csrf\CsrfUtils;
 use OpenEMR\Modules\Institutional\Core\Repository\EpisodeRepository;
 use OpenEMR\Modules\Institutional\Core\Service\AuditService;
 use OpenEMR\Modules\Institutional\Core\Ui\Flash;
-use OpenEMR\Modules\Institutional\Shared\Submodule\AdtLite\Repository\LocationRepository;
-use OpenEMR\Modules\Institutional\Shared\Submodule\BedMgmt\Repository\LocationRepository as BedMgmtLocationRepository;
-use OpenEMR\Modules\Institutional\Shared\Submodule\BedMgmt\Repository\EpisodeLocationRepository;
+use OpenEMR\Modules\Institutional\EmergencyDepartment\Submodule\EdBoard\Controller\EdBoardController;
+use OpenEMR\Modules\Institutional\ObservationStay\Submodule\ObsCore\Service\ObsService;
+use OpenEMR\Modules\Institutional\ObservationStay\Submodule\ObsProtocols\Repository\ObsPlanRepository;
+use OpenEMR\Modules\Institutional\ObservationStay\Submodule\ObsProtocols\Repository\ProtocolRepository;
+use OpenEMR\Modules\Institutional\ObservationStay\Submodule\ObsProtocols\Service\ObsProtocolEngine;
+use OpenEMR\Modules\Institutional\Operations\Submodule\Settings\Repository\SettingsRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\AdtLite\Repository\LocationHistoryRepository;
+use OpenEMR\Modules\Institutional\Shared\Submodule\AdtLite\Repository\LocationRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\AdtLite\Service\AdtService;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Assignment\Controller\AssignmentController;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Assignment\Repository\AssignmentRepository;
-use OpenEMR\Modules\Institutional\EmergencyDepartment\Submodule\EdBoard\Controller\EdBoardController;
-use OpenEMR\Modules\Institutional\ObservationStay\Submodule\ObsCore\Service\ObsService;
+use OpenEMR\Modules\Institutional\Shared\Submodule\BedMgmt\Repository\EpisodeLocationRepository;
+use OpenEMR\Modules\Institutional\Shared\Submodule\BedMgmt\Repository\LocationRepository as BedMgmtLocationRepository;
+use OpenEMR\Modules\Institutional\Shared\Submodule\Disposition\Repository\EpisodeEventRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Tasks\Repository\TaskRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Tasks\Service\TaskService;
-use OpenEMR\Modules\Institutional\ObservationStay\Submodule\ObsProtocols\Repository\ProtocolRepository;
-use OpenEMR\Modules\Institutional\ObservationStay\Submodule\ObsProtocols\Repository\ObsPlanRepository;
-use OpenEMR\Modules\Institutional\ObservationStay\Submodule\ObsProtocols\Service\ObsProtocolEngine;
-use OpenEMR\Modules\Institutional\Shared\Submodule\Disposition\Repository\EpisodeEventRepository;
-use OpenEMR\Modules\Institutional\Operations\Submodule\Settings\Repository\SettingsRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Triage\Service\VitalsSchedulerService;
 
 if (!$manifest->featureEnabled('edt_board')) {
@@ -54,7 +54,7 @@ $userId = isset($_SESSION['authUserID']) ? (int)$_SESSION['authUserID'] : 0;
 $facilityId = (int)($_oei_facilityId ?? ($_GET['facility_id'] ?? ($GLOBALS['facility_default_id'] ?? 1)));
 
 $protocolOptions = [];
-$csrfToken = CsrfUtils::collectCsrfToken();
+$csrfToken = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 if ($manifest->featureEnabled('obs_protocols')) {
     try {
         $protoRepoForUi = new ProtocolRepository();
@@ -635,24 +635,3 @@ $href = institutional_bootstrap5_href($manifest);
     <?php endif; ?>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

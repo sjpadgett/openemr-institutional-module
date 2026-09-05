@@ -16,8 +16,8 @@ require_once __DIR__ . '/_bootstrap.php';
 
 // Flash messages
 require __DIR__ . '/../src/Core/Ui/partials/flash.php';
-use OpenEMR\Modules\Institutional\ObservationStay\Submodule\ObsProtocols\Repository\ProtocolRepository;
 use OpenEMR\Modules\Institutional\ObservationStay\Submodule\ObsProtocols\Controller\ObsProtocolsController;
+use OpenEMR\Modules\Institutional\ObservationStay\Submodule\ObsProtocols\Repository\ProtocolRepository;
 
 if (!$manifest->featureEnabled('obs_protocols')) {
     die(xlt("Institutional Obs Protocols is disabled by manifest"));

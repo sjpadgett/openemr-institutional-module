@@ -42,7 +42,7 @@ $selectedFacility = $facilityProfiles->getOpenEmrFacility($facilityId);
 $facilityName = $facilityProfiles->getDisplayName($facilityId);
 $profile = $facilityProfiles->getProfile($facilityId);
 $href = institutional_bootstrap5_href($manifest);
-$csrf = CsrfUtils::collectCsrfToken();
+$csrf = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 $flash = '';
 $flashType = 'success';
 
@@ -269,7 +269,7 @@ const PURPOSE_DEFAULTS = <?= json_encode(array_map(function($meta, $key) use ($f
         'home_page' => $facilityProfiles->recommendedHomePage($key, $ctx),
         'contexts' => $facilityProfiles->recommendedContexts($key, $ctx),
     ];
-}, $purposes, array_keys($purposes)), JSON_UNESCAPED_SLASHES) ?>;
+                         }, $purposes, array_keys($purposes)), JSON_UNESCAPED_SLASHES) ?>;
 
 document.querySelectorAll('.purpose-card').forEach(card => {
     card.addEventListener('click', () => {
@@ -296,12 +296,3 @@ if (homeSel) {
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-

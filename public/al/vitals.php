@@ -45,7 +45,7 @@ $controller = new AlVitalsController();
 $data       = $controller->handle($episodeId, $pid, $facilityId, $userId);
 $patient    = $data['patient'];
 
-$_oei_csrf = CsrfUtils::collectCsrfToken();
+$_oei_csrf = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 $pageTitle = xlt('Vitals Monitoring');
 $__bgClass = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark text-light' : 'bg-light text-dark';
 
@@ -325,12 +325,3 @@ require __DIR__ . '/../../src/AssistedLiving/Ui/partials/al_resident_nav.php';
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-

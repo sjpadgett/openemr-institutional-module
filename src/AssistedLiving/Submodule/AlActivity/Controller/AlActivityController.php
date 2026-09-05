@@ -70,7 +70,7 @@ final class AlActivityController
         array  $residents,
         ?int   $userId
     ): array {
-        $csrf    = CsrfUtils::collectCsrfToken();
+        $csrf    = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
         $flash   = '';
         $error   = '';
 
@@ -228,6 +228,3 @@ final class AlActivityController
         return [xlt('Attendance updated.'), ''];
     }
 }
-
-
-

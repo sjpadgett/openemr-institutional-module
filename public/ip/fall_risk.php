@@ -52,7 +52,7 @@ $patient    = $data['patient'];
 $mfsItems   = $data['mfs_items'];
 $prefill    = $data['prefill'];
 
-$_oei_csrf = CsrfUtils::collectCsrfToken();
+$_oei_csrf = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 $pageTitle  = xlt('Fall Risk Assessment (Morse)');
 $activePage = 'fall_risk';
 $__bgClass  = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark' : 'bg-light';
@@ -105,7 +105,7 @@ $ipNavPatient = $patient
 
 <?php if ($data['flash']): ?>
 <div class="alert alert-<?= str_contains($data['flash'], xlt('Error')) ? 'danger' : 'success' ?> py-2">
-  <?= htmlspecialchars($data['flash']) ?>
+    <?= htmlspecialchars($data['flash']) ?>
 </div>
 <?php endif; ?>
 
@@ -134,9 +134,9 @@ $ipNavPatient = $patient
           <?php foreach ($mfsItems as $key => $item): ?>
           <div class="mb-3">
             <label class="form-label fw-semibold small">
-              <?= htmlspecialchars($item['label']) ?>
+                <?= htmlspecialchars($item['label']) ?>
             </label>
-            <?php foreach ($item['options'] as $score => $label): ?>
+                <?php foreach ($item['options'] as $score => $label): ?>
             <div class="form-check">
               <input class="form-check-input mfs-radio" type="radio"
                      name="<?= htmlspecialchars($key) ?>"
@@ -146,7 +146,7 @@ $ipNavPatient = $patient
                      <?= ((int)($prefill['mfs_' . $key] ?? 0)) === $score ? 'checked' : '' ?>>
               <label class="form-check-label small"
                      for="<?= htmlspecialchars($key) ?>_<?= $score ?>">
-                <?= htmlspecialchars($label) ?>
+                    <?= htmlspecialchars($label) ?>
               </label>
             </div>
             <?php endforeach; ?>
@@ -255,9 +255,3 @@ $ipNavPatient = $patient
 </script>
 </body>
 </html>
-
-
-
-
-
-

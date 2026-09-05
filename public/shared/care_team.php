@@ -61,7 +61,7 @@ if ($episodeId > 0 && function_exists('sqlQuery')) {
 $controller = new CareTeamController();
 $data       = $controller->handle($pid, $episodeId, $userId);
 
-$_oei_csrf = CsrfUtils::collectCsrfToken();
+$_oei_csrf = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 $pageTitle    = xlt('Care Team');
 $__bgClass    = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark' : 'bg-light';
 $_oei_ip_base  = rtrim($GLOBALS['webroot'] ?? '', '/')
@@ -254,18 +254,3 @@ $rb = static fn(string $r): string => $roleBadge[$r] ?? 'bg-secondary';
 </div>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

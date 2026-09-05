@@ -211,19 +211,19 @@ $isPrint = isset($_GET['print']);
       <?php foreach ($byEpisode as $episodeId => $orderGroups): ?>
   <div class="card shadow-sm mb-3">
     <div class="card-header py-2 d-flex align-items-center gap-2 flex-wrap">
-      <?php
-      $firstRow  = reset(reset($orderGroups));
-      $epSafety  = $episodeSafety[(int)$episodeId] ?? ['cosign' => 0, 'waste' => 0];
-      $epFollow  = $followupByEpisode[(int)$episodeId] ?? [];
-      $epType    = strtoupper((string)($firstRow['episode_type'] ?? 'ED'));
-      $epPid     = (int)($firstRow['pid'] ?? 0);
-      $epQs      = 'episode_id=' . $episodeId . '&pid=' . $epPid . '&facility_id=' . $facilityId;
-      $epProfile = match ($epType) {
-          'AL'  => $_ss_pub_base . 'al/profile.php?'  . $epQs,
-          'IP'  => $_ss_pub_base . 'ip/profile.php?'  . $epQs,
-          'HBC' => $_ss_pub_base . 'hbc/profile.php?' . $epQs,
-          default => null,
-      };
+            <?php
+            $firstRow  = reset(reset($orderGroups));
+            $epSafety  = $episodeSafety[(int)$episodeId] ?? ['cosign' => 0, 'waste' => 0];
+            $epFollow  = $followupByEpisode[(int)$episodeId] ?? [];
+            $epType    = strtoupper((string)($firstRow['episode_type'] ?? 'ED'));
+            $epPid     = (int)($firstRow['pid'] ?? 0);
+            $epQs      = 'episode_id=' . $episodeId . '&pid=' . $epPid . '&facility_id=' . $facilityId;
+            $epProfile = match ($epType) {
+                'AL'  => $_ss_pub_base . 'al/profile.php?'  . $epQs,
+                'IP'  => $_ss_pub_base . 'ip/profile.php?'  . $epQs,
+                'HBC' => $_ss_pub_base . 'hbc/profile.php?' . $epQs,
+                default => null,
+            };
       $epTypeBadge = match ($epType) {
           'AL'  => 'bg-success',
           'IP'  => 'bg-primary',
@@ -232,7 +232,7 @@ $isPrint = isset($_GET['print']);
           'OBS' => 'bg-secondary',
           default => 'bg-dark',
       };
-      ?>
+    ?>
       <strong><?= xlt('Episode') ?> #<?= htmlspecialchars((string)$episodeId) ?></strong>
       <span class="badge <?= $epTypeBadge ?> ms-1" style="font-size:.65rem;"><?= htmlspecialchars($epType) ?></span>
       <span class="text-muted small"><?= oei_fmt_patient($epPid, $_ssPatientNames) ?></span>
@@ -240,13 +240,13 @@ $isPrint = isset($_GET['print']);
       <span class="badge <?= (($epSafety['waste'] ?? 0) > 0) ? 'text-bg-warning text-dark' : 'text-bg-light border text-muted' ?> ms-1"><?= (int)($epSafety['waste'] ?? 0) ?> <?= xlt('Waste') ?></span>
       <span class="badge <?= !empty($epFollow) ? 'text-bg-dark' : 'text-bg-light border text-muted' ?> ms-1"><?= count($epFollow) ?> <?= xlt('Follow-Up') ?></span>
       <div class="ms-auto d-flex gap-1 no-print">
-        <?php if ($epProfile): ?>
+            <?php if ($epProfile): ?>
         <a class="btn btn-sm btn-outline-primary py-0 px-1"
            href="<?= htmlspecialchars($epProfile) ?>">← <?= xlt('Profile') ?></a>
         <?php endif; ?>
         <a class="btn btn-sm btn-outline-secondary py-0 px-1"
            href="mar.php?facility_id=<?= urlencode((string)$facilityId) ?>&episode_id=<?= urlencode((string)$episodeId) ?>">
-          <?= xlt('Full MAR') ?>
+            <?= xlt('Full MAR') ?>
         </a>
       </div>
     </div>
@@ -314,7 +314,7 @@ $isPrint = isset($_GET['print']);
             <td>
                     <?php $needsCosign = ((string)($a['outcome'] ?? '') === 'GIVEN') && !empty($a['is_high_alert']) && empty($a['co_sign_user_id']); ?>
               <div class="d-flex flex-column gap-1 small">
-                <?php if ($hasWaste): ?>
+                    <?php if ($hasWaste): ?>
                   <span class="badge text-bg-warning align-self-start">⚠ <?= xlt('Waste') ?></span>
                         <?php if (!empty($a['waste_amount'])): ?>
                   <span>
@@ -333,7 +333,7 @@ $isPrint = isset($_GET['print']);
                   <span class="text-muted"><?= xlt('No waste') ?></span>
                 <?php endif; ?>
 
-                <?php if ($needsCosign): ?>
+                    <?php if ($needsCosign): ?>
                   <span class="badge text-bg-danger align-self-start"><?= xlt('Co-Sign Needed') ?></span>
                 <?php elseif (!empty($a['co_sign_name'])): ?>
                   <span class="text-muted"><?= xlt('Co-Signed') ?>: <?= htmlspecialchars((string)$a['co_sign_name']) ?></span>
@@ -370,7 +370,7 @@ $isPrint = isset($_GET['print']);
 </div>
 
 <?php if ($href && !$isPrint): ?>
-<?= institutional_bootstrap5_js_tag() ?>
+    <?= institutional_bootstrap5_js_tag() ?>
 <?php endif; ?>
 </body>
 </html>

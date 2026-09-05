@@ -63,7 +63,7 @@ $data       = $controller->handle($facilityId, $userId);
 $result     = $data['result'];
 $clinicians = $data['clinicians'];
 
-$_csrf = CsrfUtils::collectCsrfToken();
+$_csrf = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 
 // PRG after successful intake
 if ($result['submitted'] && $result['success']) {
@@ -102,7 +102,7 @@ $__bgClass = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark text-light' : 'bg-li
   <!-- Error / validation -->
   <?php if ($result['submitted'] && !$result['success']): ?>
   <div class="alert alert-danger py-2">
-    <?= htmlspecialchars($result['error']) ?>
+        <?= htmlspecialchars($result['error']) ?>
   </div>
   <?php endif; ?>
 
@@ -140,7 +140,7 @@ $__bgClass = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark text-light' : 'bg-li
             <select name="urgency" class="form-select" required>
               <?php foreach (['ROUTINE','URGENT','EMERGENT'] as $u): ?>
               <option value="<?= $u ?>" <?= (($_POST['urgency'] ?? 'ROUTINE') === $u) ? 'selected' : '' ?>>
-                <?= htmlspecialchars(ucfirst(strtolower($u))) ?>
+                    <?= htmlspecialchars(ucfirst(strtolower($u))) ?>
               </option>
               <?php endforeach; ?>
             </select>
@@ -256,8 +256,8 @@ $__bgClass = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark text-light' : 'bg-li
               <option value="0"><?= xlt('— Unassigned —') ?></option>
               <?php foreach ($clinicians as $c): ?>
               <option value="<?= $c['id'] ?>"
-                <?= ((int)($_POST['primary_clinician_user_id'] ?? 0) === $c['id']) ? 'selected' : '' ?>>
-                <?= htmlspecialchars($c['name']) ?>
+                    <?= ((int)($_POST['primary_clinician_user_id'] ?? 0) === $c['id']) ? 'selected' : '' ?>>
+                    <?= htmlspecialchars($c['name']) ?>
               </option>
               <?php endforeach; ?>
             </select>
@@ -342,12 +342,3 @@ $__bgClass = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark text-light' : 'bg-li
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-

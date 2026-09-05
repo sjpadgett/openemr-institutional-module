@@ -25,8 +25,8 @@ ob_start();
 
 use OpenEMR\Modules\Institutional\Core\Domain\CareContext;
 use OpenEMR\Modules\Institutional\Core\Repository\ContextRepository;
-use OpenEMR\Modules\Institutional\Core\Service\ContextService;
 use OpenEMR\Modules\Institutional\Core\Repository\FacilityProfileRepository;
+use OpenEMR\Modules\Institutional\Core\Service\ContextService;
 use OpenEMR\Modules\Institutional\Core\Service\FacilityManifestService;
 use OpenEMR\Modules\Institutional\Core\Service\FacilityProfileService;
 use OpenEMR\Modules\Institutional\Manifest\ContextManifest;

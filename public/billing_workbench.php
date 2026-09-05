@@ -83,7 +83,7 @@ $notice = (string)($_GET['notice'] ?? '');
 $filterStatus = strtoupper(trim((string)($_GET['line_status'] ?? '')));
 $filterPath = strtoupper(trim((string)($_GET['line_path'] ?? '')));
 $selectedBatchKey = trim((string)($_GET['batch_key'] ?? ''));
-$csrf = CsrfUtils::collectCsrfToken();
+$csrf = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 $summary = $service->summary($facilityId);
 $claimCandidates = $service->claimCandidates($facilityId);
 $ledgerLines = $service->ledgerLines($facilityId, $filterStatus, $filterPath);
@@ -170,13 +170,13 @@ function release_target_badge(?string $target): string
 
   <?php if ($notice !== ''): ?>
     <div class="alert alert-success py-2 small">
-      <?= htmlspecialchars(match ($notice) {
-          'added' => xlt('Ledger line added.'),
-          'updated' => xlt('Ledger line updated.'),
-          'staged' => xlt('Claim staging refreshed.'),
-          'released' => xlt('Release action completed.'),
-          default => xlt('Workbench updated.'),
-      }) ?>
+        <?= htmlspecialchars(match ($notice) {
+            'added' => xlt('Ledger line added.'),
+            'updated' => xlt('Ledger line updated.'),
+            'staged' => xlt('Claim staging refreshed.'),
+            'released' => xlt('Release action completed.'),
+            default => xlt('Workbench updated.'),
+        }) ?>
     </div>
   <?php endif; ?>
 
@@ -514,7 +514,7 @@ function release_target_badge(?string $target): string
                     data-tpl-category="<?= htmlspecialchars((string)$tpl['category']) ?>"
                     data-tpl-path="<?= htmlspecialchars((string)$tpl['path']) ?>"
                     data-tpl-price="<?= htmlspecialchars((string)$tpl['price']) ?>">
-              <?= htmlspecialchars((string)$tpl['label']) ?>
+                <?= htmlspecialchars((string)$tpl['label']) ?>
             </button>
           <?php endforeach; ?>
         </div>
@@ -676,11 +676,3 @@ function release_target_badge(?string $target): string
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
-

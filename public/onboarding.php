@@ -530,25 +530,25 @@ function ob_icon(string $status): string {
     <div>
       <?php if ($overallStatus === 'PASS'): ?>
         <strong><?= xlt('Ready for go-live.') ?></strong>
-        <?= xlt('All checks passed. Review any warnings before opening to clinical staff.') ?>
+            <?= xlt('All checks passed. Review any warnings before opening to clinical staff.') ?>
       <?php elseif ($overallStatus === 'WARN'): ?>
         <strong><?= xlt('Ready with warnings.') ?></strong>
-        <?= xlt('No blocking failures — review warnings before go-live. Some will self-resolve once clinical activity begins.') ?>
+          <?= xlt('No blocking failures — review warnings before go-live. Some will self-resolve once clinical activity begins.') ?>
       <?php else: ?>
         <strong><?= xlt('Not ready — action required.') ?></strong>
-        <?= xlt('One or more failing checks must be resolved before go-live.') ?>
+          <?= xlt('One or more failing checks must be resolved before go-live.') ?>
       <?php endif; ?>
     </div>
   </div>
 
   <!-- Check groups -->
   <?php foreach ($byGroup as $groupName => $groupChecks): ?>
-  <?php
-  $gFail = count(array_filter($groupChecks, fn($c) => $c['status'] === 'FAIL'));
-  $gWarn = count(array_filter($groupChecks, fn($c) => $c['status'] === 'WARN'));
-  $gBadge= $gFail > 0 ? 'danger' : ($gWarn > 0 ? 'warning' : 'success');
-  $gIcon = $gFail > 0 ? '❌' : ($gWarn > 0 ? '⚠️' : '✅');
-  ?>
+        <?php
+        $gFail = count(array_filter($groupChecks, fn($c) => $c['status'] === 'FAIL'));
+        $gWarn = count(array_filter($groupChecks, fn($c) => $c['status'] === 'WARN'));
+        $gBadge= $gFail > 0 ? 'danger' : ($gWarn > 0 ? 'warning' : 'success');
+        $gIcon = $gFail > 0 ? '❌' : ($gWarn > 0 ? '⚠️' : '✅');
+        ?>
   <div class="card group-card shadow-sm">
     <div class="card-header d-flex align-items-center justify-content-between">
       <span class="group-header-bar"><?= $gIcon ?> <?= htmlspecialchars($groupName) ?></span>
@@ -557,17 +557,17 @@ function ob_icon(string $status): string {
       </span>
     </div>
     <div class="card-body py-2">
-      <?php foreach ($groupChecks as $chk): ?>
+        <?php foreach ($groupChecks as $chk): ?>
       <div class="check-row">
         <span class="badge <?= ob_badge($chk['status']) ?> flex-shrink-0" style="min-width:52px;text-align:center;">
-          <?= ob_icon($chk['status']) ?> <?= htmlspecialchars($chk['status']) ?>
+            <?= ob_icon($chk['status']) ?> <?= htmlspecialchars($chk['status']) ?>
         </span>
         <div class="min-width-0 flex-fill">
           <div class="check-label"><?= htmlspecialchars($chk['label']) ?></div>
-          <?php if ($chk['detail'] !== ''): ?>
+            <?php if ($chk['detail'] !== ''): ?>
           <div class="check-detail"><?= htmlspecialchars($chk['detail']) ?></div>
           <?php endif; ?>
-          <?php if ($chk['action'] !== ''): ?>
+            <?php if ($chk['action'] !== ''): ?>
           <div class="check-action mt-1">→ <?= htmlspecialchars($chk['action']) ?></div>
           <?php endif; ?>
         </div>
@@ -586,7 +586,7 @@ function ob_icon(string $status): string {
 
 </div><!-- /container -->
 <?php if ($href): ?>
-<?= institutional_bootstrap5_js_tag() ?>
+    <?= institutional_bootstrap5_js_tag() ?>
 <?php endif; ?>
 </body>
 </html>

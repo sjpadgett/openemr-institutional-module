@@ -13,6 +13,7 @@
  */
 
 declare(strict_types=1);
+
 namespace OpenEMR\Modules\Institutional\HomeBased\Submodule\HbcBoard\Controller;
 
 use OpenEMR\Modules\Institutional\HomeBased\Submodule\HbcBoard\Repository\HbcBoardRepository;

@@ -186,7 +186,7 @@ $hlEndpoint  = $hlTransport === 'HTTP'
 </div>
 
 <?php if ($href): ?>
-<?= institutional_bootstrap5_js_tag() ?>
+    <?= institutional_bootstrap5_js_tag() ?>
 <?php endif; ?>
 <script>
 function showRaw(logId, facilityId) {

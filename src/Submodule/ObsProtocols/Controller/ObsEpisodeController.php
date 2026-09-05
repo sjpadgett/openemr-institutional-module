@@ -15,8 +15,8 @@
 namespace OpenEMR\Modules\Institutional\Submodule\ObsProtocols\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
-use OpenEMR\Modules\Institutional\Submodule\ObsProtocols\Repository\ProtocolRepository;
 use OpenEMR\Modules\Institutional\Submodule\ObsProtocols\Repository\ObsPlanRepository;
+use OpenEMR\Modules\Institutional\Submodule\ObsProtocols\Repository\ProtocolRepository;
 use OpenEMR\Modules\Institutional\Submodule\ObsProtocols\Service\ObsProtocolEngine;
 
 final class ObsEpisodeController
@@ -30,7 +30,7 @@ final class ObsEpisodeController
     /** @return array<string,mixed> */
     public function handle(int $facilityId, int $episodeId, ?int $userId): array
     {
-        $csrf    = CsrfUtils::collectCsrfToken();
+        $csrf    = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
         $message = '';
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -59,8 +59,3 @@ final class ObsEpisodeController
         ];
     }
 }
-
-
-
-
-

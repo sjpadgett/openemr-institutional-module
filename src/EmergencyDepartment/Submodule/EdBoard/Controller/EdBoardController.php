@@ -21,11 +21,10 @@ use OpenEMR\Modules\Institutional\Core\Domain\Disposition;
 use OpenEMR\Modules\Institutional\Core\Domain\EpisodeStatus;
 use OpenEMR\Modules\Institutional\Core\Repository\EpisodeRepository;
 use OpenEMR\Modules\Institutional\Core\Ui\Flash;
-use OpenEMR\Modules\Institutional\Shared\Submodule\AdtLite\Service\AdtService;
-use OpenEMR\Modules\Institutional\Shared\Submodule\BedMgmt\Repository\LocationRepository;
-
 // was AdtLite
 use OpenEMR\Modules\Institutional\ObservationStay\Submodule\ObsCore\Service\ObsService;
+use OpenEMR\Modules\Institutional\Shared\Submodule\AdtLite\Service\AdtService;
+use OpenEMR\Modules\Institutional\Shared\Submodule\BedMgmt\Repository\LocationRepository;
 
 final class EdBoardController
 {
@@ -41,7 +40,7 @@ final class EdBoardController
     /** @return array<string,mixed> */
     public function handle(int $facilityId, ?int $userId): array
     {
-        $csrf = CsrfUtils::collectCsrfToken();
+        $csrf = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
@@ -131,6 +130,3 @@ final class EdBoardController
         }
     }
 }
-
-
-

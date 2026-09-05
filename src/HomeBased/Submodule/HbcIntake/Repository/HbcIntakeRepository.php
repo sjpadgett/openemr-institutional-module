@@ -13,6 +13,7 @@
  */
 
 declare(strict_types=1);
+
 namespace OpenEMR\Modules\Institutional\HomeBased\Submodule\HbcIntake\Repository;
 
 use OpenEMR\Common\Database\QueryUtils;

@@ -15,10 +15,10 @@
 require_once __DIR__ . '/_bootstrap.php';
 
 use OpenEMR\Modules\Institutional\Core\Repository\EpisodeRepository;
-use OpenEMR\Modules\Institutional\Shared\Submodule\Triage\Repository\TriageRepository;
 use OpenEMR\Modules\Institutional\Operations\Submodule\Settings\Repository\SettingsRepository;
-use OpenEMR\Modules\Institutional\Shared\Submodule\Triage\Service\TriageService;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Triage\Controller\TriageController;
+use OpenEMR\Modules\Institutional\Shared\Submodule\Triage\Repository\TriageRepository;
+use OpenEMR\Modules\Institutional\Shared\Submodule\Triage\Service\TriageService;
 
 if (!$manifest->featureEnabled('triage')) {
     die(xlt('Triage is disabled by manifest'));

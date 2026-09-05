@@ -24,7 +24,7 @@ final class ObsProtocolsController
     /** @return array<string,mixed> */
     public function handle(int $facilityId, ?int $userId): array
     {
-        $csrf = CsrfUtils::collectCsrfToken();
+        $csrf = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
         $message = '';
 
         $this->repo->ensureDefaultProtocols($facilityId, $userId);
@@ -60,6 +60,3 @@ final class ObsProtocolsController
         ];
     }
 }
-
-
-

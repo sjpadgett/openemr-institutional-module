@@ -14,8 +14,8 @@
 
 namespace OpenEMR\Modules\Institutional\Shared\Submodule\Triage\Service;
 
-use OpenEMR\Modules\Institutional\Shared\Submodule\Tasks\Repository\TaskRepository;
 use OpenEMR\Modules\Institutional\Operations\Submodule\Settings\Repository\SettingsRepository;
+use OpenEMR\Modules\Institutional\Shared\Submodule\Tasks\Repository\TaskRepository;
 
 /**
  * VitalsSchedulerService
