@@ -18,6 +18,7 @@ require_once __DIR__ . '/_bootstrap.php';
 $pageTitle = xlt('Transfers');
 require __DIR__ . '/../src/Core/Ui/partials/page_title.php';
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Core\Repository\EpisodeRepository;
 use OpenEMR\Modules\Institutional\Operations\Submodule\FacilityDirectory\Repository\FacilityDirectoryRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Disposition\Repository\EpisodeEventRepository;
@@ -54,7 +55,8 @@ $dirRepo = new FacilityDirectoryRepository();
 $events = new EpisodeEventRepository();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+    $session = SessionWrapperFactory::getInstance()->getActiveSession();
+    if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
         die('CSRF validation failed');
     }
     $type = trim((string)($_POST['transfer_type'] ?? 'TRANSFER')) ?: 'TRANSFER';
@@ -289,3 +291,6 @@ $types = [
 </div>
 </body>
 </html>
+
+
+

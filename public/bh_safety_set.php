@@ -17,16 +17,19 @@ require_once __DIR__ . '/_bootstrap.php';
 // Flash messages
 require __DIR__ . '/../src/Core/Ui/partials/flash.php';
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\BehavioralHealth\Submodule\BhSafety\Repository\BhSafetyRepository;
 use OpenEMR\Modules\Institutional\BehavioralHealth\Submodule\BhSafety\Service\BhSafetyService;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Tasks\Repository\TaskRepository;
 
+
+$session = SessionWrapperFactory::getInstance()->getActiveSession();
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header("Location: ed_board.php");
     exit;
 }
 
-if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
     die("CSRF validation failed");
 }
 
@@ -53,6 +56,9 @@ $bhService->setBhSafety($episodeId, $pid, $eid, $facilityId, $level, 0, 0, 0, 0,
 
 header("Location: ed_board.php?facility_id=" . urlencode((string)$facilityId));
 exit;
+
+
+
 
 
 

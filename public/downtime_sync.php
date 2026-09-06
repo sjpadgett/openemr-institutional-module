@@ -38,6 +38,7 @@
 require_once __DIR__ . '/_bootstrap.php';
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\EmergencyDepartment\Submodule\Diversion\Repository\DiversionRepository;
 use OpenEMR\Modules\Institutional\EmergencyDepartment\Submodule\Downtime\Controller\DowntimeController;
 use OpenEMR\Modules\Institutional\EmergencyDepartment\Submodule\Downtime\Service\DowntimeSnapshotService;
@@ -48,6 +49,8 @@ use OpenEMR\Modules\Institutional\Shared\Submodule\BedMgmt\Repository\LocationRe
 use OpenEMR\Modules\Institutional\Shared\Submodule\Tasks\Repository\TaskRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Triage\Repository\TriageRepository;
 
+
+$session = SessionWrapperFactory::getInstance()->getActiveSession();
 if (!$manifest->featureEnabled('downtime')) {
     http_response_code(403);
     echo json_encode(['error' => 'Downtime feature disabled']);
@@ -62,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 // CSRF check — token sent as X-CSRF-Token header by the browser client
 $token = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
-if (!CsrfUtils::verifyCsrfToken($token)) {
+if (!CsrfUtils::verifyCsrfToken($token, $session)) {
     http_response_code(403);
     echo json_encode(['error' => 'CSRF validation failed']);
     exit;
@@ -91,6 +94,9 @@ $result = $controller->handleSync($facilityId, $userId);
 
 header('Content-Type: application/json; charset=utf-8');
 echo json_encode($result);
+
+
+
 
 
 

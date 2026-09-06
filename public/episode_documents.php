@@ -15,6 +15,7 @@
 require_once __DIR__ . '/_bootstrap.php';
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Core\Repository\EpisodeRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\EpisodeDocuments\Controller\EpisodeDocumentController;
 use OpenEMR\Modules\Institutional\Shared\Submodule\EpisodeDocuments\Repository\EpisodeDocumentRepository;
@@ -373,3 +374,6 @@ dropZone.addEventListener('drop', e => {
 </script>
 </body>
 </html>
+
+
+

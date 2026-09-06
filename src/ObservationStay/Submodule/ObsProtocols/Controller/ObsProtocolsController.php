@@ -15,6 +15,7 @@
 namespace OpenEMR\Modules\Institutional\ObservationStay\Submodule\ObsProtocols\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\ObservationStay\Submodule\ObsProtocols\Repository\ProtocolRepository;
 
 final class ObsProtocolsController
@@ -30,7 +31,8 @@ final class ObsProtocolsController
         $this->repo->ensureDefaultProtocols($facilityId, $userId);
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+            $session = SessionWrapperFactory::getInstance()->getActiveSession();
+            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
                 die('CSRF validation failed');
             }
             $action  = (string)($_POST['action'] ?? '');
@@ -60,3 +62,6 @@ final class ObsProtocolsController
         ];
     }
 }
+
+
+

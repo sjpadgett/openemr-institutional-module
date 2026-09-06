@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace OpenEMR\Modules\Institutional\Shared\Submodule\Vitals\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Vitals\Domain\VitalsThresholdConfig;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Vitals\Repository\SharedVitalsRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Vitals\Service\VitalsAlertService;
@@ -82,9 +83,10 @@ final class SharedVitalsController
         $alerts = [];
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $session = SessionWrapperFactory::getInstance()->getActiveSession();
             // Accept both CSRF field names used across the existing pages
             $csrfToken = $_POST['csrf_token_form'] ?? $_POST['csrf_token'] ?? '';
-            if (!CsrfUtils::verifyCsrfToken($csrfToken)) {
+            if (!CsrfUtils::verifyCsrfToken($csrfToken, $session)) {
                 $flash = xlt('Security token invalid. Please try again.');
             } else {
                 ['flash' => $flash, 'alerts' => $alerts] =
@@ -188,6 +190,9 @@ final class SharedVitalsController
         return ['flash' => $flash, 'alerts' => $alerts];
     }
 }
+
+
+
 
 
 

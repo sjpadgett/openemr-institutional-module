@@ -15,6 +15,7 @@
 require_once __DIR__ . '/_bootstrap.php';
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Billing\Service\BillingWorkbenchService;
 
 if (!$manifest->featureEnabled('institutional_billing')) {
@@ -27,7 +28,8 @@ $service = new BillingWorkbenchService();
 $notice = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+    $session = SessionWrapperFactory::getInstance()->getActiveSession();
+    if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
         die('CSRF validation failed');
     }
     $action = (string)($_POST['action'] ?? '');
@@ -676,3 +678,6 @@ function release_target_badge(?string $target): string
 </script>
 </body>
 </html>
+
+
+

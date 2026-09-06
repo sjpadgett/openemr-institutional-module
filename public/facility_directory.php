@@ -32,7 +32,8 @@ $facilityId = $facilityProfiles->resolveFacilityId(isset($_GET['facility_id']) ?
 $repo = new FacilityDirectoryRepository();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+    $session = SessionWrapperFactory::getInstance()->getActiveSession();
+    if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
         die('CSRF validation failed');
     }
     $idRaw = (string)($_POST['id'] ?? '');
@@ -244,3 +245,6 @@ $serviceTypes = [
 </div>
 </body>
 </html>
+
+
+

@@ -15,6 +15,7 @@
 namespace OpenEMR\Modules\Institutional\Shared\Submodule\Intake\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Intake\Repository\PatientRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Intake\Service\IntakeService;
 
@@ -33,7 +34,8 @@ final class IntakeController
         $message = '';
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+            $session = SessionWrapperFactory::getInstance()->getActiveSession();
+            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
                 die('CSRF validation failed');
             }
             $pid          = (int)($_POST['pid'] ?? 0);
@@ -59,3 +61,6 @@ final class IntakeController
         ];
     }
 }
+
+
+

@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace OpenEMR\Modules\Institutional\AssistedLiving\Submodule\AlMar\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\AlMar\Repository\AlMarRepository;
 
 /**
@@ -48,11 +49,13 @@ final class AlMarController
      */
     public function handle(int $episodeId, int $pid, int $facilityId, ?int $userId): array
     {
+        $session = SessionWrapperFactory::getInstance()->getActiveSession();
         $flash = '';
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $session = SessionWrapperFactory::getInstance()->getActiveSession();
             // Fix: module-standard CSRF field name is csrf_token_form
-            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
                 $flash = xlt('Security token invalid — please reload and try again.');
             } else {
                 $flash = $this->handlePost($episodeId, $pid, $facilityId, $userId);
@@ -123,7 +126,7 @@ final class AlMarController
 
         return [
             'flash'       => $flash,
-            'csrf'        => CsrfUtils::collectCsrfToken(), // view uses hidden input — never echoed raw
+            'csrf'        => CsrfUtils::collectCsrfToken($session), // view uses hidden input — never echoed raw
             'patient'     => $patient,
             'dates'       => $dates,
             'date_from'   => $dateFrom,
@@ -294,6 +297,9 @@ final class AlMarController
         return xlt('Co-signature recorded.');
     }
 }
+
+
+
 
 
 

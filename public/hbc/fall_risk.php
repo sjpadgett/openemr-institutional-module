@@ -22,6 +22,7 @@
 require_once __DIR__ . '/../_bootstrap.php';
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\AssistedLiving\Domain\FallRiskLevel;
 use OpenEMR\Modules\Institutional\HomeBased\Submodule\HbcFallRisk\Controller\HbcFallRiskController;
 
@@ -210,3 +211,6 @@ window.addEventListener('load', updateScore);
 <?= institutional_bootstrap5_js_tag() ?>
 </body>
 </html>
+
+
+

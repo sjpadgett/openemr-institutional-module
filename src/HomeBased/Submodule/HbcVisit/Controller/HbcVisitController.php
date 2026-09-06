@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace OpenEMR\Modules\Institutional\HomeBased\Submodule\HbcVisit\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\HomeBased\Domain\HbcVisitStatus;
 use OpenEMR\Modules\Institutional\HomeBased\Domain\HbcVisitType;
 use OpenEMR\Modules\Institutional\HomeBased\Submodule\HbcVisit\Repository\HbcVisitRepository;
@@ -33,7 +34,8 @@ final class HbcVisitController
         $result = ['success' => false, 'visit_id' => 0, 'error' => '', 'submitted' => false];
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+            $session = SessionWrapperFactory::getInstance()->getActiveSession();
+            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
                 die('CSRF validation failed');
             }
 
@@ -225,12 +227,13 @@ final class HbcVisitController
             $action = (string) ($_POST['action'] ?? '');
 
             if ($action === 'save_draft' || $action === 'finalise') {
+                $session = SessionWrapperFactory::getInstance()->getActiveSession();
                 while (ob_get_level() > 0) {
                     ob_end_clean();
                 }
                 header('Content-Type: application/json; charset=utf-8');
 
-                if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+                if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
                     echo json_encode(['ok' => false, 'error' => 'csrf']);
                     exit;
                 }
@@ -355,6 +358,9 @@ final class HbcVisitController
         $this->handleWorkspace($visitId, $userId);
     }
 }
+
+
+
 
 
 

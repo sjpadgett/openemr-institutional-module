@@ -23,6 +23,7 @@ use OpenEMR\Modules\Institutional\Shared\Submodule\Mar\Service\AllergyService;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Mar\Service\MarService;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Tasks\Repository\TaskRepository;
 
+use OpenEMR\Common\Session\SessionWrapperFactory;
 if (!$manifest->featureEnabled('mar')) {
     die(xlt('MAR is disabled by manifest'));
 }
@@ -42,11 +43,12 @@ $controller = new MarController(
 // Runs before $controller->handle() so the main POST→redirect path never
 // consumes this request. Returns JSON and exits; never reaches the view.
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'verify_pin') {
+    $session = SessionWrapperFactory::getInstance()->getActiveSession();
     while (ob_get_level() > 0) { ob_end_clean(); }
     http_response_code(200);
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
-    if (!\OpenEMR\Common\Csrf\CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+    if (!\OpenEMR\Common\Csrf\CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
         echo json_encode(['ok' => false, 'error' => 'csrf']);
         exit;
     }
@@ -1655,6 +1657,9 @@ function mar_rx_review_meta(array $rx, array $orderVocab): array
     </script>
 </body>
 </html>
+
+
+
 
 
 

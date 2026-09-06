@@ -15,6 +15,7 @@
 namespace OpenEMR\Modules\Institutional\Shared\Submodule\Triage\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Core\Repository\EpisodeRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Triage\Repository\TriageRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Triage\Service\TriageService;
@@ -51,7 +52,8 @@ final class TriageController
         }
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+            $session = SessionWrapperFactory::getInstance()->getActiveSession();
+            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
                 die('CSRF validation failed');
             }
 
@@ -111,3 +113,6 @@ final class TriageController
         return ($v !== '' && is_numeric($v)) ? (float)$v : null;
     }
 }
+
+
+

@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace OpenEMR\Modules\Institutional\EmergencyDepartment\Submodule\Downtime\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\EmergencyDepartment\Submodule\Downtime\Service\DowntimeSnapshotService;
 use OpenEMR\Modules\Institutional\EmergencyDepartment\Submodule\Downtime\Service\DowntimeSyncService;
 
@@ -123,6 +124,7 @@ final class DowntimeController
      */
     public function handlePage(int $facilityId, ?int $userId): array
     {
+        $session = SessionWrapperFactory::getInstance()->getActiveSession();
         $view = (string)($_GET['view'] ?? 'status');
 
         $pending   = $this->countQueue($facilityId, 'PENDING');
@@ -141,7 +143,7 @@ final class DowntimeController
             'synced'      => $synced,
             'failed'      => $failed,
             'queue_rows'  => $queueRows,
-            'csrf'        => CsrfUtils::collectCsrfToken(),
+            'csrf'        => CsrfUtils::collectCsrfToken($session),
         ];
     }
 
@@ -183,6 +185,9 @@ final class DowntimeController
         return $rows;
     }
 }
+
+
+
 
 
 

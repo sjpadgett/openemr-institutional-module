@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace OpenEMR\Modules\Institutional\Shared\Submodule\CarePlan\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Core\Service\EncounterResolver;
 use OpenEMR\Modules\Institutional\Core\Service\FormsRegistrar;
 use OpenEMR\Modules\Institutional\Shared\Submodule\CarePlan\Repository\CarePlanRepository;
@@ -59,7 +60,8 @@ final class CarePlanController
         $flash = '';
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+            $session = SessionWrapperFactory::getInstance()->getActiveSession();
+            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
                 die('CSRF validation failed');
             }
 
@@ -91,6 +93,9 @@ final class CarePlanController
         return $data;
     }
 }
+
+
+
 
 
 

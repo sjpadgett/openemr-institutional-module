@@ -15,6 +15,7 @@
 namespace OpenEMR\Modules\Institutional\Submodule\Assignment\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Core\Service\AuditService;
 use OpenEMR\Modules\Institutional\Submodule\Assignment\Repository\AssignmentRepository;
 
@@ -37,7 +38,8 @@ final class AssignmentController
         $message = '';
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+            $session = SessionWrapperFactory::getInstance()->getActiveSession();
+            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
                 die('CSRF validation failed');
             }
 
@@ -111,3 +113,6 @@ final class AssignmentController
         exit;
     }
 }
+
+
+

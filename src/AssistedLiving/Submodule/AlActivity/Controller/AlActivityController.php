@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace OpenEMR\Modules\Institutional\AssistedLiving\Submodule\AlActivity\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\AlActivity\Repository\AlActivityRepository;
 
 /**
@@ -75,7 +76,8 @@ final class AlActivityController
         $error   = '';
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+            $session = SessionWrapperFactory::getInstance()->getActiveSession();
+            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
                 die('CSRF validation failed');
             }
             $action = trim((string)($_POST['action'] ?? ''));
@@ -228,3 +230,6 @@ final class AlActivityController
         return [xlt('Attendance updated.'), ''];
     }
 }
+
+
+

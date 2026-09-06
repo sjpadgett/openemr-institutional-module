@@ -64,8 +64,11 @@ while (ob_get_level() > 0) { ob_end_clean(); }
 require_once __DIR__ . '/../_bootstrap.php';
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\HomeBased\Submodule\HbcVisit\Repository\HbcVisitRepository;
 
+
+$session = SessionWrapperFactory::getInstance()->getActiveSession();
 header('Content-Type: application/json; charset=utf-8');
 
 // ── Feature check ─────────────────────────────────────────────────────────────
@@ -84,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 // ── CSRF — header token (same as downtime_sync.php) ──────────────────────────
 $token = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
-if (!CsrfUtils::verifyCsrfToken($token)) {
+if (!CsrfUtils::verifyCsrfToken($token, $session)) {
     http_response_code(403);
     echo json_encode(['ok' => false, 'error' => 'CSRF validation failed']);
     exit;
@@ -220,6 +223,9 @@ echo json_encode([
     'failed'    => $failed,
     'results'   => $results,
 ]);
+
+
+
 
 
 

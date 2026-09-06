@@ -26,6 +26,7 @@
 require_once __DIR__ . '/../_bootstrap.php';
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\HomeBased\Domain\HbcVisitStatus;
 use OpenEMR\Modules\Institutional\HomeBased\Domain\HbcVisitType;
 use OpenEMR\Modules\Institutional\HomeBased\Submodule\HbcVisit\Controller\HbcVisitController;
@@ -719,3 +720,6 @@ if (!empty($visit['window_start_datetime']) || !empty($visit['window_end_datetim
 </script>
 </body>
 </html>
+
+
+

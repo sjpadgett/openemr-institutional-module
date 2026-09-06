@@ -21,6 +21,7 @@
 require_once __DIR__ . '/../_bootstrap.php';
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\HomeBased\Submodule\HbcCommLog\Controller\HbcCommLogController;
 
 if (!$manifest->featureEnabled('hbc_comm_log')) {
@@ -310,3 +311,6 @@ $roleColors = [
 </div>
 </body>
 </html>
+
+
+

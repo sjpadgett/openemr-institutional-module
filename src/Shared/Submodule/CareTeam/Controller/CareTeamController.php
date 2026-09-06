@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace OpenEMR\Modules\Institutional\Shared\Submodule\CareTeam\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Shared\Submodule\CareTeam\Repository\CareTeamRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\CareTeam\Service\CareTeamService;
 
@@ -54,7 +55,8 @@ final class CareTeamController
         $flashType  = 'success';
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+            $session = SessionWrapperFactory::getInstance()->getActiveSession();
+            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
                 die('CSRF validation failed');
             }
 
@@ -93,6 +95,9 @@ final class CareTeamController
         return $data;
     }
 }
+
+
+
 
 
 

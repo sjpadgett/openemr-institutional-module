@@ -33,6 +33,9 @@ use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\AlActivity\Controller
 use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\AlActivity\Repository\AlActivityRepository;
 use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\ResidentBoard\Repository\ResidentBoardRepository;
 
+
+use OpenEMR\Common\Session\SessionWrapperFactory;
+$session = SessionWrapperFactory::getInstance()->getActiveSession();
 if (!$manifest->featureEnabled('al_activity')) {
     oei_exit_with_alert(xlt('Activity Log is not enabled.'), 'info');
 }
@@ -282,7 +285,7 @@ $levelIcon  = ['FULL' => '✓', 'PARTIAL' => '½', 'REFUSED' => '✗', 'ABSENT' 
       </div>
       <div class="card-body">
         <form method="POST" id="logForm">
-          <?= \OpenEMR\Common\Csrf\CsrfUtils::collectCsrfToken() ?>
+          <?= \OpenEMR\Common\Csrf\CsrfUtils::collectCsrfToken($session) ?>
           <input type="hidden" name="action"      value="log_session">
           <input type="hidden" name="facility_id" value="<?= $facilityId ?>">
 
@@ -512,6 +515,9 @@ document.querySelectorAll('.type-opt').forEach(function(el) {
 </script>
 </body>
 </html>
+
+
+
 
 
 

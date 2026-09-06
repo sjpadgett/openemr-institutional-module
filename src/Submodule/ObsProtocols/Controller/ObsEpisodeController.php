@@ -15,6 +15,7 @@
 namespace OpenEMR\Modules\Institutional\Submodule\ObsProtocols\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Submodule\ObsProtocols\Repository\ObsPlanRepository;
 use OpenEMR\Modules\Institutional\Submodule\ObsProtocols\Repository\ProtocolRepository;
 use OpenEMR\Modules\Institutional\Submodule\ObsProtocols\Service\ObsProtocolEngine;
@@ -34,7 +35,8 @@ final class ObsEpisodeController
         $message = '';
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+            $session = SessionWrapperFactory::getInstance()->getActiveSession();
+            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
                 die('CSRF validation failed');
             }
             $action      = (string)($_POST['action'] ?? '');
@@ -59,3 +61,6 @@ final class ObsEpisodeController
         ];
     }
 }
+
+
+

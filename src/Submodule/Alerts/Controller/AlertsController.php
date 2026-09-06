@@ -15,6 +15,7 @@
 namespace OpenEMR\Modules\Institutional\Submodule\Alerts\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Core\Repository\EpisodeRepository;
 use OpenEMR\Modules\Institutional\Submodule\Alerts\Repository\AlertAckRepository;
 use OpenEMR\Modules\Institutional\Submodule\Alerts\Service\AlertService;
@@ -41,7 +42,8 @@ final class AlertsController
         }
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+            $session = SessionWrapperFactory::getInstance()->getActiveSession();
+            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
                 die('CSRF validation failed');
             }
             $action   = (string)($_POST['action'] ?? '');
@@ -82,6 +84,7 @@ final class AlertsController
     /** @return array<string,mixed> */
     private function buildViewData(int $facilityId, ?int $userId): array
     {
+        $session = SessionWrapperFactory::getInstance()->getActiveSession();
         $boardRows    = $this->episodes->fetchBoard($facilityId);
         $latestVitals = [];
 
@@ -104,11 +107,14 @@ final class AlertsController
             'alerts'     => $alerts,
             'summary'    => $summary,
             'boardRows'  => $boardRows,
-            'csrf'       => CsrfUtils::collectCsrfToken(),
+            'csrf'       => CsrfUtils::collectCsrfToken($session),
             'facilityId' => $facilityId,
         ];
     }
 }
+
+
+
 
 
 

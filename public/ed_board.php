@@ -25,6 +25,7 @@ if (!class_exists('OpenEMR\\Modules\\Institutional\\Submodule\\Disposition\\Repo
 }
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Core\Repository\EpisodeRepository;
 use OpenEMR\Modules\Institutional\Core\Service\AuditService;
 use OpenEMR\Modules\Institutional\Core\Ui\Flash;
@@ -112,7 +113,8 @@ if ($manifest->featureEnabled('assignment')) {
     if ($_SERVER['REQUEST_METHOD'] === 'POST'
         && !empty($_POST['json'])
         && isset($_POST['nurse_user_id'], $_POST['episode_id'])) {
-        if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+        $session = SessionWrapperFactory::getInstance()->getActiveSession();
+        if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
             header('Content-Type: application/json');
             echo json_encode(['ok' => false, 'error' => 'CSRF']);
             exit;
@@ -635,3 +637,6 @@ $href = institutional_bootstrap5_href($manifest);
     <?php endif; ?>
 </body>
 </html>
+
+
+

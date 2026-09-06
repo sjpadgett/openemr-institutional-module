@@ -15,6 +15,7 @@
 namespace OpenEMR\Modules\Institutional\Shared\Submodule\Disposition\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Disposition\Repository\DispositionRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Disposition\Repository\EpisodeEventRepository;
 
@@ -32,7 +33,8 @@ final class DispositionController
         $message = '';
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+            $session = SessionWrapperFactory::getInstance()->getActiveSession();
+            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
                 die('CSRF validation failed');
             }
             $code        = strtoupper(trim((string)($_POST['disposition_code'] ?? '')));
@@ -67,3 +69,6 @@ final class DispositionController
         ];
     }
 }
+
+
+

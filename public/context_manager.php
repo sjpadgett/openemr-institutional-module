@@ -23,6 +23,7 @@ require_once __DIR__ . '/../src/Core/Ui/partials/context_help.php';
 require __DIR__ . '/../src/Core/Ui/partials/flash.php';
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Core\Domain\CareContext;
 use OpenEMR\Modules\Institutional\Core\Repository\ContextRepository;
 use OpenEMR\Modules\Institutional\Core\Service\ContextService;
@@ -46,7 +47,8 @@ $ctxRepo = new ContextRepository();
 $ctxSvc = new ContextService($ctxRepo);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+    $session = SessionWrapperFactory::getInstance()->getActiveSession();
+    if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
         die(xlt('CSRF validation failed'));
     }
     $selected = trim((string)($_POST['context_key'] ?? ''));
@@ -509,3 +511,6 @@ $featureMeta = [
     </script>
 </body>
 </html>
+
+
+

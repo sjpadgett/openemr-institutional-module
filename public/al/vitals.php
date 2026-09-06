@@ -23,6 +23,7 @@
 require_once __DIR__ . '/../_bootstrap.php';
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\AlVitals\Controller\AlVitalsController;
 
 if (!$manifest->featureEnabled('al_vitals')) {
@@ -325,3 +326,6 @@ require __DIR__ . '/../../src/AssistedLiving/Ui/partials/al_resident_nav.php';
 </script>
 </body>
 </html>
+
+
+

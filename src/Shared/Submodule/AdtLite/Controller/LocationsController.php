@@ -15,6 +15,7 @@
 namespace OpenEMR\Modules\Institutional\Shared\Submodule\AdtLite\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Shared\Submodule\AdtLite\Repository\LocationRepository;
 
 final class LocationsController
@@ -26,8 +27,10 @@ final class LocationsController
     /** @return array{rows:array, csrf:string} */
     public function handle(int $facilityId): array
     {
+        $session = SessionWrapperFactory::getInstance()->getActiveSession();
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+            $session = SessionWrapperFactory::getInstance()->getActiveSession();
+            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
                 die("CSRF validation failed");
             }
             $action = (string)($_POST['action'] ?? '');
@@ -50,9 +53,12 @@ final class LocationsController
             exit;
         }
 
-        return ['rows' => $this->repo->listAll($facilityId), 'csrf' => CsrfUtils::collectCsrfToken()];
+        return ['rows' => $this->repo->listAll($facilityId), 'csrf' => CsrfUtils::collectCsrfToken($session)];
     }
 }
+
+
+
 
 
 

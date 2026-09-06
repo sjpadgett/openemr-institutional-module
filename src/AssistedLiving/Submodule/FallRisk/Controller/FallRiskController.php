@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace OpenEMR\Modules\Institutional\AssistedLiving\Submodule\FallRisk\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\AssistedLiving\Domain\FallRiskLevel;
 use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\FallRisk\Repository\FallRiskRepository;
 
@@ -80,7 +81,8 @@ final class FallRiskController
         $flash = '';
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token'] ?? '')) {
+            $session = SessionWrapperFactory::getInstance()->getActiveSession();
+            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token'] ?? '', $session)) {
                 $flash = xlt('Security token invalid.');
             } else {
                 $flash = $this->handlePost($episodeId, $facilityId, $userId);
@@ -178,6 +180,9 @@ final class FallRiskController
             . FallRiskLevel::label($level) . '.';
     }
 }
+
+
+
 
 
 

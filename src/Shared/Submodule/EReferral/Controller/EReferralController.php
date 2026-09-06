@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace OpenEMR\Modules\Institutional\Shared\Submodule\EReferral\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Core\Repository\EpisodeRepository;
 use OpenEMR\Modules\Institutional\Operations\Submodule\FacilityDirectory\Repository\FacilityDirectoryRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Disposition\Repository\DispositionRepository;
@@ -48,6 +49,7 @@ final class EReferralController
      */
     public function handle(int $facilityId, int $episodeId, ?int $userId): array
     {
+        $session = SessionWrapperFactory::getInstance()->getActiveSession();
         $message = '';
         $error   = '';
 
@@ -68,7 +70,8 @@ final class EReferralController
 
         // ── POST routing ──────────────────────────────────────────────────────
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+            $session = SessionWrapperFactory::getInstance()->getActiveSession();
+            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
                 die('CSRF validation failed');
             }
 
@@ -130,7 +133,7 @@ final class EReferralController
             'disposition' => $disposition,
             'directory'   => $directory,
             'allergies'   => $this->service->fetchAllergies($pid2),
-            'csrf'        => CsrfUtils::collectCsrfToken(),
+            'csrf'        => CsrfUtils::collectCsrfToken($session),
             'message'     => $message,
             'error'       => $error,
         ];
@@ -160,6 +163,9 @@ final class EReferralController
         return $row ?: null;
     }
 }
+
+
+
 
 
 

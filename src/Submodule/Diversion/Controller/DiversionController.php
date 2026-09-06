@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace OpenEMR\Modules\Institutional\Submodule\Diversion\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Submodule\Diversion\Repository\DiversionRepository;
 use OpenEMR\Modules\Institutional\Submodule\Diversion\Service\DiversionService;
 
@@ -37,11 +38,13 @@ final class DiversionController
     /** @return array<string,mixed> */
     public function handle(int $facilityId, ?int $userId): array
     {
+        $session = SessionWrapperFactory::getInstance()->getActiveSession();
         $message = (string)($_GET['msg'] ?? '');
         $error   = (string)($_GET['err'] ?? '');
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+            $session = SessionWrapperFactory::getInstance()->getActiveSession();
+            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
                 die('CSRF validation failed');
             }
 
@@ -78,12 +81,15 @@ final class DiversionController
             'status_map'  => $this->service->getStatusMap($facilityId),
             'worst'       => $this->service->worstStatus($facilityId),
             'history'     => $this->repo->historyAllLines($facilityId, 60),
-            'csrf'        => CsrfUtils::collectCsrfToken(),
+            'csrf'        => CsrfUtils::collectCsrfToken($session),
             'message'     => $message,
             'error'       => $error,
         ];
     }
 }
+
+
+
 
 
 

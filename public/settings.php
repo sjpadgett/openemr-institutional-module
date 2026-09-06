@@ -18,6 +18,7 @@ require_once __DIR__ . '/_bootstrap.php';
 require_once __DIR__ . '/../src/Core/Ui/partials/context_help.php';
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Core\Domain\CareContext;
 use OpenEMR\Modules\Institutional\Core\Domain\TriageStandard;
 use OpenEMR\Modules\Institutional\Core\Repository\FacilityProfileRepository;
@@ -57,7 +58,8 @@ function oei_json_response(array $payload, int $code = 200): void
 
 // ── AJAX: save triage badge color ─────────────────────────────────────────
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['ajax_action'] ?? '') === 'triage_color') {
-    if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+    $session = SessionWrapperFactory::getInstance()->getActiveSession();
+    if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
         oei_json_response(['ok' => false, 'error' => 'CSRF validation failed'], 400);
     }
 
@@ -83,7 +85,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['ajax_action'] ?? '') === '
 
 // ── AJAX: save theme from context bar toggle ───────────────────────────────
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['ajax_action'] ?? '') === 'set_theme') {
-    if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+    $session = SessionWrapperFactory::getInstance()->getActiveSession();
+    if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
         oei_json_response(['ok' => false, 'error' => 'CSRF'], 400);
     }
     $theme = in_array($_POST['ui_theme'] ?? '', ['light', 'dark'], true)
@@ -95,7 +98,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['ajax_action'] ?? '') === '
 
 $saved = false;
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST['ajax_action'])) {
-    if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+    $session = SessionWrapperFactory::getInstance()->getActiveSession();
+    if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
         die('CSRF validation failed');
     }
     $userId = isset($_SESSION['authUserID']) ? (int)$_SESSION['authUserID'] : null;
@@ -1244,3 +1248,6 @@ if (ob_get_level() > 0) {
 
 </body>
 </html>
+
+
+
