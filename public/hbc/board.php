@@ -27,11 +27,14 @@
 require_once __DIR__ . '/../_bootstrap.php';
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\HomeBased\Domain\HbcReferralStatus;
 use OpenEMR\Modules\Institutional\HomeBased\Domain\HbcVisitStatus;
 use OpenEMR\Modules\Institutional\HomeBased\Domain\HbcVisitType;
 use OpenEMR\Modules\Institutional\HomeBased\Submodule\HbcBoard\Controller\HbcBoardController;
 
+
+$session = SessionWrapperFactory::getInstance()->getActiveSession();
 if (!$manifest->featureEnabled('hbc_board')) {
     oei_exit_with_alert(xlt('Home-Based Care Board is not enabled.'), 'info');
 }
@@ -74,7 +77,7 @@ $__bgClass = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark text-light' : 'bg-li
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="stylesheet" href="<?= institutional_bootstrap5_href($manifest) ?>">
   <link rel="stylesheet" href="<?= institutional_theme_css_href() ?>">
-  <meta name="oei-csrf" content="<?= htmlspecialchars(CsrfUtils::collectCsrfToken()) ?>">
+  <meta name="oei-csrf" content="<?= htmlspecialchars(CsrfUtils::collectCsrfToken($session)) ?>">
   <style>
     .hbc-board-header  { background:linear-gradient(135deg,#2c5f4a,#4a7c59); color:#fff; border-radius:.5rem; }
     .visit-card        { border-left:4px solid #4a7c59; transition:box-shadow .15s; }
@@ -547,3 +550,6 @@ function advanceVisit(btn) {
 
 </body>
 </html>
+
+
+

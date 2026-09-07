@@ -34,6 +34,7 @@ require_once __DIR__ . '/_bootstrap.php';
 require_once __DIR__ . '/../src/Core/Ui/partials/context_help.php';
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Core\Service\AclGuard;
 use OpenEMR\Modules\Institutional\Core\Service\FacilityManifestService;
 use OpenEMR\Modules\Institutional\Core\Service\FacilityProfileService;
@@ -72,7 +73,8 @@ $currentProfile  = $facilityManifest->getProfileKey($facilityId);
 
 // ── POST: save feature flags per selected facility ───────────────────────────
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+    $session = SessionWrapperFactory::getInstance()->getActiveSession();
+    if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
         die('CSRF validation failed');
     }
 
@@ -440,3 +442,6 @@ window.scrollTo({ top: 0, behavior: 'smooth' });
 <?php endif; ?>
 </body>
 </html>
+
+
+

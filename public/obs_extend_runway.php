@@ -17,17 +17,20 @@ require_once __DIR__ . '/_bootstrap.php';
 // Flash messages
 require __DIR__ . '/../src/Core/Ui/partials/flash.php';
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\ObservationStay\Submodule\ObsProtocols\Repository\ObsPlanRepository;
 use OpenEMR\Modules\Institutional\ObservationStay\Submodule\ObsProtocols\Repository\ProtocolRepository;
 use OpenEMR\Modules\Institutional\ObservationStay\Submodule\ObsProtocols\Service\ObsProtocolEngine;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Tasks\Repository\TaskRepository;
 
+
+$session = SessionWrapperFactory::getInstance()->getActiveSession();
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     exit;
 }
 
-if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
     die("CSRF validation failed");
 }
 
@@ -81,6 +84,9 @@ $planRepo->upsert($episodeId, $pid, $eid, $facilityId, (string)$protocolKey, $ta
 
 header("Location: obs_episode.php?facility_id=" . urlencode((string)$facilityId) . "&episode_id=" . urlencode((string)$episodeId) . "&msg=" . urlencode(xlt("Extended runway (generated " . (string)$generated . " tasks)") . ": " . (string)$extendHours . "h"));
 exit;
+
+
+
 
 
 

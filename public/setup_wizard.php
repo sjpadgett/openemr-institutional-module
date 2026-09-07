@@ -18,6 +18,7 @@ require_once __DIR__ . '/_bootstrap.php';
 require_once __DIR__ . '/../src/Core/Ui/partials/context_help.php';
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Core\Domain\CareContext;
 use OpenEMR\Modules\Institutional\Core\Repository\FacilityProfileRepository;
 use OpenEMR\Modules\Institutional\Core\Service\AclGuard;
@@ -58,7 +59,8 @@ $homePageLabels = [
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+    $session = SessionWrapperFactory::getInstance()->getActiveSession();
+    if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
         die('CSRF validation failed');
     }
 
@@ -296,3 +298,6 @@ if (homeSel) {
 </script>
 </body>
 </html>
+
+
+

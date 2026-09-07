@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace OpenEMR\Modules\Institutional\HomeBased\Submodule\HbcEpisodeEdit\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\HomeBased\Submodule\HbcEpisodeEdit\Repository\HbcEpisodeEditRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Disposition\Repository\EpisodeEventRepository;
 
@@ -34,7 +35,8 @@ final class HbcEpisodeEditController
         $error = '';
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+            $session = SessionWrapperFactory::getInstance()->getActiveSession();
+            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
                 die('CSRF validation failed');
             }
 
@@ -101,6 +103,9 @@ final class HbcEpisodeEditController
         ];
     }
 }
+
+
+
 
 
 

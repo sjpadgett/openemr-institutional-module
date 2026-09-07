@@ -23,6 +23,7 @@
 require_once __DIR__ . '/../_bootstrap.php';
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\AssistedLiving\Domain\IncidentType;
 use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\IncidentReport\Controller\IncidentController;
 
@@ -205,3 +206,6 @@ $__bgClass  = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark' : 'bg-light';
 </div>
 </body>
 </html>
+
+
+

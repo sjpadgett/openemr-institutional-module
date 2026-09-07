@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace OpenEMR\Modules\Institutional\AssistedLiving\Submodule\ResidentIntake\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\ResidentIntake\Repository\ResidentIntakeRepository;
 use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\ResidentIntake\Service\ResidentIntakeService;
 
@@ -34,7 +35,8 @@ final class ResidentIntakeController
         $result = ['success' => false, 'episode_id' => 0, 'error' => '', 'submitted' => false];
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+            $session = SessionWrapperFactory::getInstance()->getActiveSession();
+            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
                 die('CSRF validation failed');
             }
             $result = $this->service->admit($facilityId, $userId, $_POST);
@@ -49,6 +51,9 @@ final class ResidentIntakeController
         ];
     }
 }
+
+
+
 
 
 

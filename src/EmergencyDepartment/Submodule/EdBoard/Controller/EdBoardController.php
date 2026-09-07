@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace OpenEMR\Modules\Institutional\EmergencyDepartment\Submodule\EdBoard\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Core\Domain\Disposition;
 use OpenEMR\Modules\Institutional\Core\Domain\EpisodeStatus;
 use OpenEMR\Modules\Institutional\Core\Repository\EpisodeRepository;
@@ -43,7 +44,8 @@ final class EdBoardController
         $csrf = CsrfUtils::collectCsrfToken(session:SessionWrapperFactory::getInstance()->getActiveSession());
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+            $session = SessionWrapperFactory::getInstance()->getActiveSession();
+            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
                 die('CSRF validation failed');
             }
             $this->processPost($facilityId, $userId);
@@ -130,3 +132,6 @@ final class EdBoardController
         }
     }
 }
+
+
+

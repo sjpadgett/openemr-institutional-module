@@ -21,6 +21,7 @@
 require_once __DIR__ . '/../_bootstrap.php';
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\HomeBased\Submodule\HbcVitals\Controller\HbcVitalsController;
 
 if (!$manifest->featureEnabled('hbc_vitals')) {
@@ -184,3 +185,6 @@ $q = '?episode_id=' . $episodeId . '&pid=' . $pid . '&facility_id=' . $facilityI
 <?= institutional_bootstrap5_js_tag() ?>
 </body>
 </html>
+
+
+

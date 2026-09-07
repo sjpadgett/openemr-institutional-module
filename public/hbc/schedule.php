@@ -18,6 +18,7 @@
 require_once __DIR__ . '/../_bootstrap.php';
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\HomeBased\Domain\HbcVisitStatus;
 use OpenEMR\Modules\Institutional\HomeBased\Domain\HbcVisitType;
 use OpenEMR\Modules\Institutional\HomeBased\Submodule\HbcVisit\Controller\HbcVisitController;
@@ -434,3 +435,6 @@ function openEditVisit(visitId, type, dt, winStart, winEnd, route, travel, super
 </div>
 </body>
 </html>
+
+
+

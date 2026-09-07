@@ -15,6 +15,7 @@
 namespace OpenEMR\Modules\Institutional\BehavioralHealth\Submodule\BhBoarding\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\BehavioralHealth\Submodule\BhBoarding\Repository\BhBoardingRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Disposition\Repository\EpisodeEventRepository;
 
@@ -32,7 +33,8 @@ final class BhBoardingController
         $message = '';
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+            $session = SessionWrapperFactory::getInstance()->getActiveSession();
+            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
                 die('CSRF validation failed');
             }
             $prev = $this->repo->getByEpisode($episodeId) ?: [];
@@ -84,3 +86,6 @@ final class BhBoardingController
         ];
     }
 }
+
+
+

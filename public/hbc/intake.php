@@ -26,6 +26,7 @@
 require_once __DIR__ . '/../_bootstrap.php';
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\HomeBased\Submodule\HbcIntake\Controller\HbcIntakeController;
 
 if (!$manifest->featureEnabled('hbc_intake')) {
@@ -342,3 +343,6 @@ $__bgClass = ($_oei_theme ?? 'light') === 'dark' ? 'bg-dark text-light' : 'bg-li
 </script>
 </body>
 </html>
+
+
+

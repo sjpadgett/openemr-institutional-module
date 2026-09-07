@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace OpenEMR\Modules\Institutional\Inpatient\Submodule\FloorBoard\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Inpatient\Submodule\FloorBoard\Repository\FloorBoardRepository;
 use OpenEMR\Modules\Institutional\Operations\Submodule\Settings\Repository\SettingsRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Observations\Repository\SharedObservationRepository;
@@ -39,6 +40,7 @@ final class FloorBoardController
      */
     public function handle(int $facilityId): array
     {
+        $session = SessionWrapperFactory::getInstance()->getActiveSession();
         $settings        = (new SettingsRepository())->all($facilityId);
         $rows    = $this->repo->fetchCensus($facilityId, 200, $settings);
 
@@ -64,10 +66,13 @@ final class FloorBoardController
             'rows'   => $rows,
             'units'  => $units,
             'counts' => $counts,
-            'csrf'   => CsrfUtils::collectCsrfToken(),
+            'csrf'   => CsrfUtils::collectCsrfToken($session),
         ];
     }
 }
+
+
+
 
 
 

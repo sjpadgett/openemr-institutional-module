@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace OpenEMR\Modules\Institutional\AssistedLiving\Submodule\CarePlan\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\CarePlan\Repository\CarePlanRepository;
 use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\CarePlan\Service\CarePlanService;
 
@@ -39,7 +40,8 @@ final class CarePlanController
         $flashType = 'success';
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+            $session = SessionWrapperFactory::getInstance()->getActiveSession();
+            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
                 // Soft-fail: show error flash instead of hard die so the page
                 // stays usable and the resident context is preserved.
                 $flash     = xlt('Security token invalid — please reload the page and try again.');
@@ -90,3 +92,6 @@ final class CarePlanController
         return $data;
     }
 }
+
+
+

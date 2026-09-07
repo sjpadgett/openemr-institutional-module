@@ -18,6 +18,7 @@ require_once __DIR__ . '/_bootstrap.php';
 $pageTitle = xlt('Exports');
 require __DIR__ . '/../src/Core/Ui/partials/page_title.php';
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Core\Repository\EpisodeRepository;
 use OpenEMR\Modules\Institutional\Shared\Submodule\TransferTracking\Repository\TransferRepository;
 
@@ -286,3 +287,6 @@ $href = institutional_bootstrap5_href($manifest);
 </div>
 </body>
 </html>
+
+
+

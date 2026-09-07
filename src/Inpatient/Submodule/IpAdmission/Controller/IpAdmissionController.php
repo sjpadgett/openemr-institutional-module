@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace OpenEMR\Modules\Institutional\Inpatient\Submodule\IpAdmission\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Inpatient\Domain\AdmissionType;
 use OpenEMR\Modules\Institutional\Inpatient\Domain\HospitalService;
 use OpenEMR\Modules\Institutional\Inpatient\Submodule\IpAdmission\Service\IpAdmissionService;
@@ -46,7 +47,8 @@ final class IpAdmissionController
         $result = ['submitted' => false, 'success' => false, 'episode_id' => 0, 'error' => ''];
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+            $session = SessionWrapperFactory::getInstance()->getActiveSession();
+            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
                 die('CSRF validation failed');
             }
 
@@ -64,3 +66,6 @@ final class IpAdmissionController
         ];
     }
 }
+
+
+

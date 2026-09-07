@@ -15,6 +15,7 @@
 namespace OpenEMR\Modules\Institutional\Shared\Submodule\Tasks\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Shared\Submodule\Tasks\Repository\TaskRepository;
 
 final class TasksController
@@ -24,8 +25,10 @@ final class TasksController
     /** @return array<string,mixed> */
     public function handle(int $facilityId, ?int $userId, int $episodeId = 0): array
     {
+        $session = SessionWrapperFactory::getInstance()->getActiveSession();
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+            $session = SessionWrapperFactory::getInstance()->getActiveSession();
+            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
                 die('CSRF validation failed');
             }
             $action = (string)($_POST['action'] ?? '');
@@ -42,10 +45,13 @@ final class TasksController
 
         return [
             'rows' => $this->repo->listOpenByFacility($facilityId, $episodeId),
-            'csrf' => CsrfUtils::collectCsrfToken(),
+            'csrf' => CsrfUtils::collectCsrfToken($session),
         ];
     }
 }
+
+
+
 
 
 

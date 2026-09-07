@@ -30,6 +30,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../_bootstrap.php';
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Shared\Submodule\CareTeam\Controller\CareTeamController;
 
 if (!$manifest->featureEnabled('care_team')) {
@@ -254,3 +255,6 @@ $rb = static fn(string $r): string => $roleBadge[$r] ?? 'bg-secondary';
 </div>
 </body>
 </html>
+
+
+

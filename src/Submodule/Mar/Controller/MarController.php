@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace OpenEMR\Modules\Institutional\Submodule\Mar\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\Core\Repository\EpisodeRepository;
 use OpenEMR\Modules\Institutional\Submodule\Mar\Repository\MarAdministrationRepository;
 use OpenEMR\Modules\Institutional\Submodule\Mar\Repository\MarOrderRepository;
@@ -79,7 +80,8 @@ final class MarController
 
     private function handlePost(int $facilityId, ?int $episodeId, ?int $userId): void
     {
-        if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+        $session = SessionWrapperFactory::getInstance()->getActiveSession();
+        if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
             die('CSRF validation failed');
         }
 
@@ -313,6 +315,7 @@ final class MarController
      */
     private function buildEpisodeView(int $episodeId, int $facilityId, bool $print = false): array
     {
+        $session = SessionWrapperFactory::getInstance()->getActiveSession();
         $episode = $this->episodeRepo->fetchOne($episodeId);
         $grid    = $this->service->buildMarGrid($episodeId);
 
@@ -365,7 +368,7 @@ final class MarController
             'drug_lookup'      => $this->orderRepo->listDrugLookupOptions(),
             'allergy_warnings' => $allergyWarnings,
             'hold_reasons'     => MarService::HOLD_REASONS,
-            'csrf'             => CsrfUtils::collectCsrfToken(),
+            'csrf'             => CsrfUtils::collectCsrfToken($session),
             'rx_prescriptions' => $rxPrescriptions,
             'imported_rx_ids'  => $importedRxIds,
             'rx_source_map'    => $rxSourceMap,
@@ -377,6 +380,7 @@ final class MarController
      */
     private function buildFacilityView(int $facilityId): array
     {
+        $session = SessionWrapperFactory::getInstance()->getActiveSession();
         $overdue = $this->adminRepo->listOverdueByFacility($facilityId);
 
         return [
@@ -386,7 +390,7 @@ final class MarController
             'workspace'        => $this->buildWorkspaceForFacility($facilityId),
             'allergy_warnings' => [],
             'hold_reasons'     => MarService::HOLD_REASONS,
-            'csrf'             => CsrfUtils::collectCsrfToken(),
+            'csrf'             => CsrfUtils::collectCsrfToken($session),
             'rx_prescriptions' => [],
             'imported_rx_ids'  => [],
         ];
@@ -471,6 +475,9 @@ final class MarController
     }
 
 }
+
+
+
 
 
 

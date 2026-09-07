@@ -27,6 +27,7 @@
 require_once __DIR__ . '/../_bootstrap.php';
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\AssistedLiving\Domain\FallRiskLevel;
 use OpenEMR\Modules\Institutional\Inpatient\Submodule\IpFallRisk\Controller\IpFallRiskController;
 
@@ -255,3 +256,6 @@ $ipNavPatient = $patient
 </script>
 </body>
 </html>
+
+
+

@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace OpenEMR\Modules\Institutional\AssistedLiving\Submodule\IncidentReport\Controller;
 
 use OpenEMR\Common\Csrf\CsrfUtils;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\IncidentReport\Repository\IncidentRepository;
 use OpenEMR\Modules\Institutional\AssistedLiving\Submodule\IncidentReport\Service\IncidentService;
 
@@ -33,7 +34,8 @@ final class IncidentController
     {
         $flash = '';
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '')) {
+            $session = SessionWrapperFactory::getInstance()->getActiveSession();
+            if (!CsrfUtils::verifyCsrfToken($_POST['csrf_token_form'] ?? '', $session)) {
                 die('CSRF validation failed');
             }
             $action = (string)($_POST['action'] ?? '');
@@ -68,6 +70,9 @@ final class IncidentController
         ];
     }
 }
+
+
+
 
 
 
